@@ -18,7 +18,7 @@
         <link rel="prev" href="mthl-tmhydy.html">
       
       
-        <link rel="next" href="tbyrt-lmd-fy-java-8.html">
+        <link rel="next" href="dwl-lmd-fy-java-8.html">
       
       
         
@@ -396,14 +396,14 @@
   
   
     <li class="md-nav__item">
-      <a href="tbyrt-lmd-fy-java-8.html" class="md-nav__link">
+      <a href="dwl-lmd-fy-java-8.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. تعبيرات لامدا في Java 8
+    4. دوال لامدا في Java 8
   
 
     
@@ -595,11 +595,11 @@
 
 
 
-<p><a id="refheading2073011760159442"></a></p>
+<p><span id="refheading2073011760159442" name="refheading2073011760159442" class="odt-bookmark-anchor"></span></p>
 <h1 id="3">3. <span style="color: #365f91">توقيعات الفئات والأساليب العامة</span></h1>
 <table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000000E0000000A22E7E1A87.png" width="157" height="113" style="display:inline-block; margin:4px;width:4.15cm;height:3cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E0000000A22E7E1A87.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>تحتوي مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> على العديد من الطرق التي تقبل مثيلات واجهات عامة كمعلمات. في بعض الأحيان، تكون توقيعاتها معقدة. فيما يلي بعض الأمثلة:</p>
+<p>تحتوي مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> على العديد من الطرق التي تقبل مثيلات واجهات عامة كمعلمات. أحيانًا، تكون توقيعات هذه الطرق معقدة. وفيما يلي بعض الأمثلة:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">public final &lt;R&gt; Observable&lt;R&gt; <span style="font-weight:bold">map</span>(Func1&lt;? super T,? extends R&gt; func)</span></span>
 </code></pre></div>
@@ -608,35 +608,35 @@
 <span class="odt-code-line"><span class="odt-code-line-content">public final &lt;R&gt; Observable&lt;R&gt; <span style="font-weight:bold">flatMap</span>(Func1&lt;? super T,? extends Observable&lt;? extends R&gt;&gt; func)</span></span>
 </code></pre></div>
 
-<p>تستخدم هاتان الطريقتان نوعين عامين، <bdi dir="ltr" class="odt-ltr-term">T</bdi> و <bdi dir="ltr" class="odt-ltr-term">R.</bdi> ولكن ماذا يعني تعريف معلمة طريقة <strong>map</strong>، على سبيل المثال:  <em><bdi dir="ltr" class="odt-ltr-term">Func1</bdi>&lt;? <bdi dir="ltr" class="odt-ltr-term">super T</bdi>,? <bdi dir="ltr" class="odt-ltr-term">extends R</bdi>&gt; <bdi dir="ltr" class="odt-ltr-term">func</bdi></em> ؟</p>
-<p>يمكن العثور على معلومات حول الأنواع العامة على الرابط [<a href="https://docs.oracle.com/javase/tutorial/java/generics/"><u><span style="color: #0563c1"><bdi dir="ltr" class="odt-ltr-term">https://docs.oracle.com/javase/tutorial/java/generics/</bdi></span></u></a>]. بعض المعلومات الواردة أدناه مستمدة من هذا الرابط. تم تقديم الأنواع العامة في إصدار <bdi dir="ltr" class="odt-ltr-term">Java 1.5</bdi>.</p>
-<p>لنتخيل خدمة ويب تقدم معلومات من أنواع مختلفة. قد تفشل خدمة الويب أحيانًا في تقديم هذه المعلومات، وعندها يجب عليها الإبلاغ عن خطأ إلى عميلها. يمكننا بعد ذلك توحيد استجابة خدمة الويب بالشكل التالي:</p>
+<p>تستخدم هاتان الطريقتان نوعين عامين هما <bdi dir="ltr" class="odt-ltr-term">T</bdi> و <bdi dir="ltr" class="odt-ltr-term">R.</bdi> ولكن ماذا يعني، على سبيل المثال، تعريف معلمة الطريقة <strong>map</strong>:  <em><bdi dir="ltr" class="odt-ltr-term">Func1</bdi>&lt;? <bdi dir="ltr" class="odt-ltr-term">super T</bdi>,? <bdi dir="ltr" class="odt-ltr-term">extends R</bdi>&gt; <bdi dir="ltr" class="odt-ltr-term">func</bdi></em> ?</p>
+<p>يمكن العثور على معلومات حول الأنواع العامة في <bdi dir="ltr" class="odt-ltr-term">URL</bdi> [<bdi dir="ltr" class="odt-ltr-term">https://docs.oracle.com/javase/tutorial/java/generics/</bdi>]. بعض المعلومات الواردة أدناه مستمدة من <bdi dir="ltr" class="odt-ltr-term">URL.</bdi> ظهرت الأنواع العامة مع الإصدار 1.5 من <bdi dir="ltr" class="odt-ltr-term">Java.</bdi></p>
+<p>لنتخيل خدمة ويب تقدم معلومات من أنواع مختلفة. قد تفشل خدمة الويب أحيانًا في تقديم هذه المعلومات، وعندها يتعين عليها الإبلاغ عن خطأ إلى العميل. يمكن عندئذٍ توحيد استجابة خدمة الويب بالشكل التالي:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Response&lt;</span><span style="font-weight:bold;color:#000000">T</span><span style="color:#000000">&gt; {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ----------------- properties</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// operation status</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ----------------- الخصائص</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// حالة العملية</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#0000c0">status</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// any error messages</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// رسائل الخطأ المحتملة</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> List&lt;String&gt; </span><span style="color:#0000c0">messages</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// the body of the reply</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// نص الرد</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> T </span><span style="color:#0000c0">body</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
 <ul>
-  <li>السطر 1: يتم تحديد معلمات فئة [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>] بواسطة النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi>؛
+  <li>السطر 1: يتم تعيين الفئة [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>] بالنوع <bdi dir="ltr" class="odt-ltr-term">T</bdi>؛
   </li>
-  <li>السطر 9: النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi> هو نوع نص الاستجابة، وهو ما يتوقعه العميل فعليًا؛
+  <li>السطر 9: النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi> هو نوع نص الرد، وهو ما يتوقعه العميل فعليًّا؛
   </li>
-  <li>السطر 5: رمز خطأ، 0 إذا لم يكن هناك خطأ؛
+  <li>السطر 5: رمز خطأ، 0 في حالة عدم وجود خطأ؛
   </li>
-  <li>السطر 7: رسائل تشرح الخطأ، أو <i><bdi dir="ltr" class="odt-ltr-term">null</bdi> </i>في حالة عدم وجود خطأ؛
+  <li>السطر 7: رسائل تشرح الخطأ، <i><bdi dir="ltr" class="odt-ltr-term">null</bdi> </i>في حالة عدم وجود خطأ؛
   </li>
 </ul>
 
-<p>على جانب العميل، يمكننا بعد ذلك كتابة:</p>
+<p>من جانب العميل، يمكننا عندئذٍ كتابة:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">Response&lt;<span style="font-weight:bold">Product</span>&gt; product=getDataFromWebService(...) ;</span></span>
 </code></pre></div>
@@ -646,136 +646,136 @@
 <span class="odt-code-line"><span class="odt-code-line-content">Response&lt;<span style="font-weight:bold">List&lt;Product&gt;</span>&gt;=getDataFromWebService(...) ;</span></span>
 </code></pre></div>
 
-<p>يتم استبدال النوع الشكلي <bdi dir="ltr" class="odt-ltr-term">T</bdi> بنوع فعلي، وهو هنا [<bdi dir="ltr" class="odt-ltr-term">Product</bdi>] أو [<bdi dir="ltr" class="odt-ltr-term">List</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">Product</bdi>&gt;]. وتكون الفئة العامة [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;] مفيدة هنا لأنها تسمح لنا بالتعامل مع استجابة قياسية.</p>
-<p>لإنشاء نوع [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>] باستخدام عامل التشغيل <strong>new</strong>، نكتب:</p>
+<p>يتم استبدال النوع الشكلي <bdi dir="ltr" class="odt-ltr-term">T</bdi> بنوع فعلي، وهو هنا [<bdi dir="ltr" class="odt-ltr-term">Product</bdi>] أو [<bdi dir="ltr" class="odt-ltr-term">List</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">Product</bdi>&gt;]. وتُظهر الفئة العامة [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;] فائدتها هنا لأنها تتيح العمل باستخدام استجابة قياسية.</p>
+<p>لإنشاء نوع [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>] باستخدام عامل <strong>new</strong>، نكتب:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">Response&lt;<span style="font-weight:bold">List&lt;Product&gt;</span>&gt; response=<span style="font-weight:bold">new</span> Response&lt;<span style="font-weight:bold">List&lt;Product&gt;</span>&gt; (...) ;</span></span>
 </code></pre></div>
 
-<p>منذ إصدار <bdi dir="ltr" class="odt-ltr-term">Java 1.8</bdi>، يمكن كتابة العبارة السابقة بشكل أبسط:</p>
+<p>ابتداءً من الإصدار 1.8 من <bdi dir="ltr" class="odt-ltr-term">Java</bdi>، يمكن كتابة العبارة السابقة بطريقة أبسط:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">Response&lt;<span style="font-weight:bold">List&lt;Product&gt;</span>&gt; response=new Response<span style="font-weight:bold">&lt;&gt;</span> (...) ;</span></span>
 </code></pre></div>
 
-<p>لم يعد هناك حاجة إلى تحديد النوع الفعلي للمعلمات العامة على الجانب الأيمن من علامة التساوي: سيتم استخدام النوع الشكلي المحدد على الجانب الأيسر من علامة التساوي بدلاً من ذلك. وهذا ما يُسمى <strong>استنتاج النوع</strong>: حيث يستطيع المُجمع تحديد النوع الفعلي للمعلمات العامة بنفسه بناءً على السياق. وتُستخدم هذه الميزة على نطاق واسع في دوال لامدا، حيث غالبًا ما يتم حذف النوع الفعلي للمعلمات العامة للطريقة.</p>
-<p>الآن، على جانب العميل، يمكن أن يكون للطريقة [<bdi dir="ltr" class="odt-ltr-term">getDataFromWebService</bdi>] التوقيع التالي:</p>
+<p>لم يعد هناك داعٍ الآن لتحديد النوع الفعلي للمعلمات العامة على يمين علامة =؛ بل سيتم استخدام النوع الشكلي المحدد على يسار علامة =. ويُطلق على ذلك اسم <strong>«استدلال النوع</strong>»: حيث يستطيع المُجمِّع تحديد النوع الفعلي للمعلمات العامة بنفسه بناءً على السياق. وتُستخدم هذه الميزة بكثرة في دوال لامدا حيث غالبًا ما يتم حذف النوع الفعلي للمعلمات العامة لأي دالة.</p>
+<p>أما على جانب العميل، فقد يكون للطريقة [<bdi dir="ltr" class="odt-ltr-term">getDataFromWebService</bdi>] التوقيع التالي:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">&lt;T1,T2&gt;</span> Response&lt;<span style="font-weight:bold">T1</span>&gt;  getDataFromWebService(String urlWebService, String httpMethod, <span style="font-weight:bold">T2</span> post)</span></span>
 </code></pre></div>
 
-<p>هنا لدينا طريقة عامة معلمة بنوعين، <bdi dir="ltr" class="odt-ltr-term">T1</bdi> و <bdi dir="ltr" class="odt-ltr-term">T2:</bdi></p>
+<p>لدينا هنا طريقة عامة معلمة بنوعين هما <bdi dir="ltr" class="odt-ltr-term">T1</bdi> و <bdi dir="ltr" class="odt-ltr-term">T2:</bdi></p>
 <ul>
-  <li><bdi dir="ltr" class="odt-ltr-term">T1</bdi> هو نوع نص الاستجابة المتوقع؛
+  <li><bdi dir="ltr" class="odt-ltr-term">T1</bdi> هو نوع نص الاستجابة المتوقعة؛
   </li>
-  <li><bdi dir="ltr" class="odt-ltr-term">T2</bdi> هو نوع القيمة المنشورة لعملية <bdi dir="ltr" class="odt-ltr-term">POST</bdi>، و <i><bdi dir="ltr" class="odt-ltr-term">null</bdi> </i>لعملية <bdi dir="ltr" class="odt-ltr-term">GET</bdi>؛
+  <li><bdi dir="ltr" class="odt-ltr-term">T2</bdi> هو نوع القيمة المرسلة لعملية <bdi dir="ltr" class="odt-ltr-term">POST</bdi>، <i>و<bdi dir="ltr" class="odt-ltr-term">null</bdi> </i>لعملية <bdi dir="ltr" class="odt-ltr-term">GET</bdi>؛
   </li>
-  <li><bdi dir="ltr" class="odt-ltr-term">urlWebService:</bdi> هو عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> لخدمة الويب؛
+  <li><bdi dir="ltr" class="odt-ltr-term">urlWebService:</bdi> هو <bdi dir="ltr" class="odt-ltr-term">URL</bdi> الخاص بخدمة الويب؛
   </li>
-  <li><bdi dir="ltr" class="odt-ltr-term">httpMethod:</bdi> هي طريقة <bdi dir="ltr" class="odt-ltr-term">HTTP GET</bdi> أو <bdi dir="ltr" class="odt-ltr-term">POST</bdi> التي سيتم استخدامها عند الاستعلام عن عنوان <bdi dir="ltr" class="odt-ltr-term">URL</bdi> هذا؛
+  <li><bdi dir="ltr" class="odt-ltr-term">httpMethod:</bdi> هي الطريقة <bdi dir="ltr" class="odt-ltr-term">HTTP</bdi> أو <bdi dir="ltr" class="odt-ltr-term">GET</bdi> أو <bdi dir="ltr" class="odt-ltr-term">POST</bdi> التي يجب استخدامها للاستعلام عن هذه العملية <bdi dir="ltr" class="odt-ltr-term">URL</bdi>؛
   </li>
 </ul>
 
-<p>على جانب العميل، قد يكون لدينا الاستدعاء التالي:</p>
+<p>من جانب العميل، يمكن إجراء الاستدعاء التالي:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">Long</span> id=... ;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">Response&lt;<span style="font-weight:bold">Product</span>&gt; product=this.&lt;<span style="font-weight:bold">Product</span>,<span style="font-weight:bold">Long</span>&gt;getDataFromWebService(&#x27;http://localhost:8080/rest/product&#x27;,&#x27;POST&#x27;,id) ;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Response&lt;Product&gt; product=this.&lt;Product,Long&gt;getDataFromWebService(&#x27;http://localhost:8080/rest/product&#x27;,&#x27;POST&#x27;,id) ;</span></span>
 </code></pre></div>
 
 <p>في هذه الحالة، سيكون لدينا <em><bdi dir="ltr" class="odt-ltr-term">T1</bdi>=<bdi dir="ltr" class="odt-ltr-term">Product</bdi></em> و <em><bdi dir="ltr" class="odt-ltr-term">T2</bdi>=<bdi dir="ltr" class="odt-ltr-term">Long</bdi></em>.</p>
-<p>مع <bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8، يمكننا استخدام استنتاج الأنواع والكتابة بطريقة أبسط:</p>
+<p>مع <bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8، يمكننا استخدام استدلال الأنواع، وسنكتب بشكل أبسط:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">Long</span> id=... ;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">Response&lt;<span style="font-weight:bold">Product</span>&gt; product=getDataFromWebService(&#x27;http://localhost:8080/rest/product&#x27;,&#x27;POST&#x27;,id) ;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Response&lt;Product&gt; product=getDataFromWebService(&#x27;http://localhost:8080/rest/product&#x27;,&#x27;POST&#x27;,id) ;</span></span>
 </code></pre></div>
 
-<p>إليك استدعاء آخر ممكن:</p>
+<p>فيما يلي استدعاء آخر ممكن:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">Long[]</span> ids=... ;</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">Response&lt;<span style="font-weight:bold">List&lt;Product&gt;</span>&gt; product=getDataFromWebService(&#x27;http://localhost:8080/rest/products&#x27;,&#x27;POST&#x27;,ids) ;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Response&lt;List&lt;Product&gt;&gt; product=getDataFromWebService(&#x27;http://localhost:8080/rest/products&#x27;,&#x27;POST&#x27;,ids) ;</span></span>
 </code></pre></div>
 
 <p>في هذه الحالة، سيكون لدينا <em><bdi dir="ltr" class="odt-ltr-term">T1</bdi>=<bdi dir="ltr" class="odt-ltr-term">List</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">Product</bdi>&gt;</em> و <em><bdi dir="ltr" class="odt-ltr-term">T2</bdi>=<bdi dir="ltr" class="odt-ltr-term">Long</bdi>[]</em>.</p>
-<p>يمكن للفئة أو الطريقة العامة أن تفرض قيودًا على معلماتها العامة. دعونا نراجع تعريف طريقة [map] في <bdi dir="ltr" class="odt-ltr-term">RxJava:</bdi></p>
+<p>يمكن للفئة أو الطريقة العامة فرض قيود على معلماتها العامة. لنعد إلى تعريف الطريقة [map] من <bdi dir="ltr" class="odt-ltr-term">RxJava:</bdi></p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">public final &lt;<span style="font-weight:bold">R</span>&gt; Observable&lt;<span style="font-weight:bold">R</span>&gt; <span style="font-weight:bold">map</span>(Func1&lt;? super T,? extends <span style="font-weight:bold">R</span>&gt; func)</span></span>
 </code></pre></div>
 
-<p>تأخذ الطريقة نوعين من المعلمات، <bdi dir="ltr" class="odt-ltr-term">T</bdi> و <bdi dir="ltr" class="odt-ltr-term">R.</bdi> النوع [<bdi dir="ltr" class="odt-ltr-term">Func1</bdi>] هو واجهة عامة:</p>
+<p>تقبل الطريقة نوعين من المعلمات، <bdi dir="ltr" class="odt-ltr-term">T</bdi> و <bdi dir="ltr" class="odt-ltr-term">R.</bdi> النوع [<bdi dir="ltr" class="odt-ltr-term">Func1</bdi>] هو واجهة عامة:</p>
 <table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000027D000001854D86DED3.png" width="445" height="272" style="display:inline-block; margin:4px;width:11.786cm;height:7.197cm;" class="odt-zoomable" data-zoom-src="images/100000000000027D000001854D86DED3.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>تُعرّف <em><bdi dir="ltr" class="odt-ltr-term">Func1</bdi></em> واجهة وظيفية، أي واجهة تحتوي على طريقة واحدة. تشكل الواجهات الوظيفية أساس تعبيرات لامدا في <bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8. هنا، تُعرّف طريقة الواجهة على النحو التالي:</p>
+<p>يُعرّف النوع <em><bdi dir="ltr" class="odt-ltr-term">Func1</bdi></em> واجهة وظيفية، أي واجهة تحتوي على دالة واحدة فقط. تشكل الواجهات الوظيفية أساس دوال لامدا في <bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8. هنا، تُعرّف دالة الواجهة على النحو التالي:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>R call(T t)
 </code></pre></div>
-<p>إذن <strong><bdi dir="ltr" class="odt-ltr-term">T</bdi></strong> هو نوع المعلمة التي يتم تمريرها إلى [<bdi dir="ltr" class="odt-ltr-term">call</bdi>] و <strong><bdi dir="ltr" class="odt-ltr-term">R</bdi> هو</strong> نوع النتيجة التي يتم الحصول عليها. لنعد إلى تعريف طريقة [map]:</p>
+<p>إذن، <strong><bdi dir="ltr" class="odt-ltr-term">T</bdi></strong> هو نوع المعلمة التي يتم تمريرها إلى [<bdi dir="ltr" class="odt-ltr-term">call</bdi>]، <strong>و<bdi dir="ltr" class="odt-ltr-term">R</bdi></strong> هو نوع النتيجة التي يتم الحصول عليها. لنعد إلى تعريف الطريقة [map]:</p>
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content">public final &lt;R&gt; Observable&lt;R&gt; <span style="font-weight:bold">map</span>(Func1&lt;? super T,? extends R&gt; func)</span></span>
 </code></pre></div>
 
 <ul>
-  <li>تتوقع طريقة [map] معلمة واحدة من النوع [<bdi dir="ltr" class="odt-ltr-term">Func1</bdi>&lt;? <bdi dir="ltr" class="odt-ltr-term">super T</bdi>,? <bdi dir="ltr" class="odt-ltr-term">extends R</bdi>&gt;] وتُرجع نوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">R</bdi>&gt;]؛
+  <li>تتوقع الطريقة [map] معلمة واحدة من النوع [<bdi dir="ltr" class="odt-ltr-term">Func1</bdi>&lt;? <bdi dir="ltr" class="odt-ltr-term">super T</bdi>,? <bdi dir="ltr" class="odt-ltr-term">extends R</bdi>&gt;] وتُرجع نوعًا من النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">R</bdi>&gt;]؛
   </li>
-  <li><b>? <bdi dir="ltr" class="odt-ltr-term">super T</bdi></b>: يجب أن تكون المعلمة التي يتم تمريرها إلى طريقة [<bdi dir="ltr" class="odt-ltr-term">Func1.call</bdi>] من النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi> أو <b>نوعًا أعلى </b>من <bdi dir="ltr" class="odt-ltr-term">T</bdi>؛
+  <li><b>? <bdi dir="ltr" class="odt-ltr-term">super T</bdi></b>: يجب أن يكون المعامل الذي يتم تمريره إلى الدالة [<bdi dir="ltr" class="odt-ltr-term">Func1.call</bdi>] من النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi> أو <b>من نوع أعلى </b>من <bdi dir="ltr" class="odt-ltr-term">T</bdi>؛
   </li>
-  <li><b>? <bdi dir="ltr" class="odt-ltr-term">extends R</bdi></b>: يجب أن يكون نوع النتيجة التي ترجعها طريقة [<bdi dir="ltr" class="odt-ltr-term">call</bdi>] من النوع <bdi dir="ltr" class="odt-ltr-term">R</bdi> أو <b>نوع فرعي </b>إذا كان <bdi dir="ltr" class="odt-ltr-term">R</bdi> فئة، أو <b>أن تنفذ </b><bdi dir="ltr" class="odt-ltr-term">R</bdi> إذا كان <bdi dir="ltr" class="odt-ltr-term">R</bdi> واجهة؛
+  <li><b>? <bdi dir="ltr" class="odt-ltr-term">extends R</bdi></b>: يجب أن يكون نوع النتيجة التي تُرجعها الطريقة [<bdi dir="ltr" class="odt-ltr-term">call</bdi>] من النوع <bdi dir="ltr" class="odt-ltr-term">R</bdi> أو <b>مشتقًا منه </b>إذا كانت <bdi dir="ltr" class="odt-ltr-term">R</bdi> فئة، أو <b>أن تُنفِّذ </b><bdi dir="ltr" class="odt-ltr-term">R</bdi> إذا كانت <bdi dir="ltr" class="odt-ltr-term">R</bdi> واجهة؛
   </li>
 </ul>
 
-<p>لفهم القيدين أعلاه بشكل أفضل، دعونا نلقي نظرة على أمثلة من المرجع [<a href="https://docs.oracle.com/javase/tutorial/java/generics/bounded.html"><u><span style="color: #0563c1"><bdi dir="ltr" class="odt-ltr-term">https://docs.oracle.com/javase/tutorial/java/generics/bounded.html</bdi></span></u></a>]:</p>
+<p>لفهم القيدين السابقين بشكل أفضل، لنأخذ أمثلة مأخوذة من المرجع [<bdi dir="ltr" class="odt-ltr-term">https://docs.oracle.com/javase/tutorial/java/generics/bounded.html</bdi>]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> tests;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Box&lt;T&gt; {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> T </span><span style="color:#0000c0">t</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> set(T </span><span style="color:#6a3e3e">t</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">t</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">t</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> T get() {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="color:#0000c0">t</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> &lt;U </span><span style="font-weight:bold;color:#7f0055">extends</span><span style="color:#000000"> Number&gt; </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> inspect(U </span><span style="color:#6a3e3e">u</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;T: &quot;</span><span style="color:#000000"> + </span><span style="color:#0000c0">t</span><span style="color:#000000">.getClass().getName());</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#2a00ff">&quot;U: &quot;</span><span style="color:#000000"> + </span><span style="color:#6a3e3e">u</span><span style="color:#000000">.getClass().getName());</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] </span><span style="color:#6a3e3e">args</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Box&lt;Integer&gt; </span><span style="color:#6a3e3e">integerBox</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Box&lt;&gt;();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">integerBox</span><span style="color:#000000">.set(</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Integer(10));</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">integerBox</span><span style="color:#000000">.inspect(</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Long(20));</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">integerBox</span><span style="color:#000000">.inspect(</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Double(-1.78));</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">//integerBox.inspect(&quot;some text&quot;); // error: this is still String!</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">//integerBox.inspect(&quot;some text&quot;); // خطأ: هذا لا يزال من نوع String!</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
 <ul>
-  <li>السطر 3: يتم تحديد معلمات فئة [<bdi dir="ltr" class="odt-ltr-term">Box</bdi>] بواسطة النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi>، وهو نوع الحقل الموجود في السطر 5؛
+  <li>السطر 3: يتم تعريف الفئة [<bdi dir="ltr" class="odt-ltr-term">Box</bdi>] بالنوع <bdi dir="ltr" class="odt-ltr-term">T</bdi> الذي يمثل نوع الحقل في السطر 5؛
   </li>
-  <li>السطر 15: تأخذ الطريقة [<bdi dir="ltr" class="odt-ltr-term">inspect</bdi>] معلمة من النوع <bdi dir="ltr" class="odt-ltr-term">U.</bdi> يمكن أن تحتوي الطريقة أيضًا على معلمات عامة. وفي هذه الحالة يتم إعلانها على النحو التالي:
+  <li>السطر 15: تقبل الطريقة [<bdi dir="ltr" class="odt-ltr-term">inspect</bdi>] معلمة من النوع <bdi dir="ltr" class="odt-ltr-term">U.</bdi> يمكن أن تحتوي الطريقة أيضًا على معلمات عامة. وفي هذه الحالة، يتم إعلانها على النحو التالي:
   </li>
 </ul>
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&lt;T1, T2, ..., Tn&gt; TResult méthode(paramètres ...)
 </code></pre></div>
-<p>هنا، يتم إعلان <bdi dir="ltr" class="odt-ltr-term">U</bdi> كنوع عام للطريقة باستخدام &lt;<bdi dir="ltr" class="odt-ltr-term">U</bdi>&gt; ولكن مع قيد &lt;<bdi dir="ltr" class="odt-ltr-term">U extends Number</bdi>&gt;، أي أن <bdi dir="ltr" class="odt-ltr-term">U</bdi> يجب أن يمتد إلى فئة [<bdi dir="ltr" class="odt-ltr-term">Number</bdi>]. وبسبب هذا القيد، يبلغ المُجمع عن خطأ في السطر 25؛</p>
+<p>هنا، يُعلن <bdi dir="ltr" class="odt-ltr-term">U</bdi> كنوع عام للطريقة بواسطة &lt;<bdi dir="ltr" class="odt-ltr-term">U</bdi>&gt; ولكن مع قيد &lt;<bdi dir="ltr" class="odt-ltr-term">U extends Number</bdi>&gt;، أي أن <bdi dir="ltr" class="odt-ltr-term">U</bdi> يجب أن يمتد من الفئة [<bdi dir="ltr" class="odt-ltr-term">Number</bdi>]. وبسبب هذا القيد، يُشير المُجمِّع إلى وجود خطأ في السطر 25؛</p>
 <ul>
-  <li>السطران 23–24: استدعاءات لطريقة [<bdi dir="ltr" class="odt-ltr-term">inspect</bdi>] بأنواع مشتقة من [<bdi dir="ltr" class="odt-ltr-term">Number</bdi>]؛
+  <li>السطران 23-24: استدعاءات للطريقة [<bdi dir="ltr" class="odt-ltr-term">inspect</bdi>] بأنواع مشتقة من [<bdi dir="ltr" class="odt-ltr-term">Number</bdi>]؛
   </li>
 </ul>
 
-<p>تم الحصول على النتائج التالية:</p>
+<p>ونحصل على النتائج التالية:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>T: java.lang.Integer
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>U: java.lang.Long
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>T: java.lang.Integer
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>U: java.lang.Double
 </code></pre></div>
-<p><strong>ملاحظة</strong>: لتشغيل الفئة في <bdi dir="ltr" class="odt-ltr-term">IntelliJ</bdi>، اتبع الخطوات التالية [1، 2]:</p>
+<p><strong>ملاحظة</strong>: لتنفيذ الفئة في <bdi dir="ltr" class="odt-ltr-term">IntelliJ</bdi>، اتبع الخطوات التالية [1, 2]:</p>
 <table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000209000001EAEA780CA8.png" width="327" height="307" style="display:inline-block; margin:4px;width:8.641cm;height:8.126cm;" class="odt-zoomable" data-zoom-src="images/1000000000000209000001EAEA780CA8.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>الآن، انظر المثال التالي:</p>
+<p>الآن، لننظر إلى المثال التالي:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-bash">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> addNumbers(List&lt;? </span><span style="font-weight:bold;color:#7f0055">super</span><span style="color:#000000"> Integer&gt; </span><span style="color:#6a3e3e">list</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 1; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt;= 3; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
@@ -784,22 +784,22 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>تأخذ الطريقة [<span style="color: #000000"><bdi dir="ltr" class="odt-ltr-term">addNumbers</bdi></span>] قائمة <bdi dir="ltr" class="odt-ltr-term">List</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt; كمعلمة، حيث <bdi dir="ltr" class="odt-ltr-term">T</bdi> هي فئة أصلية لفئة [<bdi dir="ltr" class="odt-ltr-term">Integer</bdi>]. وبسبب هذا القيد، يمكن إضافة <em>الأعداد الصحيحة</em> من 1 إلى 3 إلى القائمة (الأسطر 2–4)، ويمكن استدعاء الطريقة على النحو التالي:</p>
+<p>تقبل الطريقة [<bdi dir="ltr" class="odt-ltr-term">addNumbers</bdi>] كمعلمة نوع <bdi dir="ltr" class="odt-ltr-term">List</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt; حيث <bdi dir="ltr" class="odt-ltr-term">T</bdi> هي فئة أم للفئة [<bdi dir="ltr" class="odt-ltr-term">Integer</bdi>]. بسبب هذا القيد، يمكن إضافة الأعداد <em>الصحيحة</em> من 1 إلى 3 إلى القائمة (الأسطر 2-4) ويمكن استدعاء الدالة بالطريقة التالية:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    List&lt;Number&gt; </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">=</span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ArrayList&lt;&gt;();</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ajout double Number &lt;-- Double</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// إضافة عدد من النوع Double &lt;-- Double</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(7.8);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ajout Long Number &lt;-- Long</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// إضافة عدد من نوع Long &lt;-- Long</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">.add(1L);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// ajout List&lt;Number&gt; Number &lt;-- Integer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// إضافة List&lt;Number&gt; Number &lt;-- Integer</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-style:italic;color:#000000">addNumbers</span><span style="color:#000000">(</span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// affichagede List&lt;Number&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// عرض List&lt;Number&gt;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000">(Number </span><span style="color:#6a3e3e">number</span><span style="color:#000000"> : </span><span style="color:#6a3e3e">numbers</span><span style="color:#000000">){</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">number</span><span style="color:#000000">.getClass().getName());</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>ينتج عن هذا النتيجة التالية:</p>
+<p>ونحصل عندئذٍ على النتيجة التالية:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
 <span class="normal"><a href="#__codelineno-3-2">2</a></span>
 <span class="normal"><a href="#__codelineno-3-3">3</a></span>
@@ -810,14 +810,14 @@
 <a id="__codelineno-3-4" name="__codelineno-3-4"></a>java.lang.Integer
 <a id="__codelineno-3-5" name="__codelineno-3-5"></a>java.lang.Integer
 </code></pre></div></td></tr></table></div>
-<p>لتوسيع فئة <bdi dir="ltr" class="odt-ltr-term">Box</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;، سنكتب:</p>
+<p>لتوسيع فئة <bdi dir="ltr" class="odt-ltr-term">Box</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;، نكتب:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> OtherBox&lt;T&gt; </span><span style="font-weight:bold;color:#7f0055">extends</span><span style="color:#000000"> Box&lt;T&gt; {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>يمكن للفئة الفرعية أن تقدم بنفسها معلمات عامة جديدة:</p>
+<p>ويمكن للفئة الفرعية أن تُدخل هي نفسها معلمات عامة جديدة:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> AnotherBox&lt;T, T1&gt; </span><span style="font-weight:bold;color:#7f0055">extends</span><span style="color:#000000"> Box&lt;T&gt; {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> consumer(T1 </span><span style="color:#6a3e3e">t1</span><span style="color:#000000">) {</span></span></span>
@@ -826,26 +826,26 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>يمكن للواجهة أيضًا استخدام المعلمات العامة:</p>
+<p>ويمكن للواجهة أيضًا استخدام المعلمات العامة:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">interface</span><span style="color:#000000"> I&lt;T&gt; {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doSomethingWith(T </span><span style="color:#6a3e3e">t</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>لتنفيذها، استخدم الصيغة التالية:</p>
+<p>لتنفيذ ذلك، نستخدم الصيغة التالية:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> A&lt;T&gt; </span><span style="font-weight:bold;color:#7f0055">implements</span><span style="color:#000000"> I&lt;T&gt; {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doSomethingWith(T </span><span style="color:#6a3e3e">t</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.printf(</span><span style="color:#2a00ff">&quot;%s%n&quot;</span><span style="color:#000000">, </span><span style="color:#6a3e3e">t</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>نحن الآن نعرف ما يكفي عن العناصر العامة للتعامل مع دوال لامدا.</p>
+<p>لقد أصبح لدينا الآن معرفة كافية بالأنماط العامة لنتطرق إلى دوال لامدا.</p>
 
 
 

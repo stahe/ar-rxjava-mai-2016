@@ -395,7 +395,7 @@
   <a href="#21" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.1. بنية التطبيق المثال
+        2.1. بنية التطبيق النموذجي
       
     </span>
   </a>
@@ -403,10 +403,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#22" class="md-nav__link">
+  <a href="#22-lexecutable" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.2. الملف القابل للتنفيذ
+        2.2. L&#x27;exécutable
       
     </span>
   </a>
@@ -439,7 +439,7 @@
   <a href="#25" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.5. اختبار المكالمات المتزامنة
+        2.5. اختبارات المكالمات المتزامنة
       
     </span>
   </a>
@@ -472,19 +472,19 @@
   <a href="#28" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.8. اختبار المكالمات غير المتزامنة
+        2.8. اختبارات المكالمات غير المتزامنة
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="2.8. اختبار المكالمات غير المتزامنة">
+    <nav class="md-nav" aria-label="2.8. اختبارات المكالمات غير المتزامنة">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#281-schedulersio" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.8.1. باستخدام المجدول [Schedulers.io]
+        2.8.1. مع برنامج الجدولة [Schedulers.io]
       
     </span>
   </a>
@@ -495,7 +495,7 @@
   <a href="#282-schedulerscomputation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.8.2. باستخدام المجدول [Schedulers.computation]
+        2.8.2. مع المجدول [Schedulers.computation]
       
     </span>
   </a>
@@ -517,7 +517,7 @@
   <a href="#284-schedulerstrampoline-schedulersimmediate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.8.4. مع المجدولين [Schedulers.trampoline، Schedulers.immediate]
+        2.8.4. مع المجدولات [Schedulers.trampoline, Schedulers.immediate]
       
     </span>
   </a>
@@ -533,7 +533,7 @@
   <a href="#29" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.9. الحالات الاستثنائية
+        2.9. الحالات الحدية
       
     </span>
   </a>
@@ -541,10 +541,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#210" class="md-nav__link">
+  <a href="#210-conclusion" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.10. الخلاصة
+        2.10. Conclusion
       
     </span>
   </a>
@@ -593,14 +593,14 @@
   
   
     <li class="md-nav__item">
-      <a href="tbyrt-lmd-fy-java-8.html" class="md-nav__link">
+      <a href="dwl-lmd-fy-java-8.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    4. تعبيرات لامدا في Java 8
+    4. دوال لامدا في Java 8
   
 
     
@@ -792,139 +792,140 @@
 
 
 
-<p><a id="refheading51101774887325"></a></p>
+<p><span id="refheading51101774887325" name="refheading51101774887325" class="odt-bookmark-anchor"></span></p>
 <h1 id="2">2. <span style="color: #365f91">مثال تمهيدي</span></h1>
-<p>كانت أول مرة تعرفت فيها على <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> من خلال الدورات والبرامج التعليمية التي وجدتها على الإنترنت. وبصرف النظر عن حقيقة أن النظرية استخدمت مفاهيم لم أكن على دراية بها وواجهت صعوبة في فهمها، لم أستطع حقًا أن أرى كيف يمكن أن تكون مفيدة في الحياة الواقعية. لذلك سنبدأ بتقديم مثال (آمل أن يكون بسيطًا) حيث يؤدي استخدام <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> إلى تبسيط حقيقي للكود، ومن هناك، سنحاول تحديد العناصر المهمة في هذه المكتبة.</p>
-<p><span style="color: #000000">تستند مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> إلى المفهوم التالي: يتم مراقبة دفق من العناصر من النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi> </span><strong><bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;</strong> <span style="color: #000000">بواسطة مشترك واحد أو أكثر (مشتركين، مراقبين، مستهلكين) </span><strong><bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;</strong><span style="color: #000000">. تسمح مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> بتشغيل دفق</span> <strong><bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;</strong> <span style="color: #000000">في مؤشر ترابط <bdi dir="ltr" class="odt-ltr-term">T1</bdi> ومراقب</span> <strong><bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;</strong> <span style="color: #000000">الخاص به في مؤشر ترابط <bdi dir="ltr" class="odt-ltr-term">T2</bdi> دون أن يضطر المطور إلى القلق بشأن إدارة دورة حياة هذه المؤشرات أو المشكلات الصعبة بطبيعتها، مثل مشاركة البيانات بين المؤشرات ومزامنتها لتنفيذ مهمة عامة. وبالتالي، فهي تسهل البرمجة غير المتزامنة.</span></p>
-<p><span style="color: #000000">ينتج تيار</span><strong><span style="color: #000000"> <bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt; </span></strong><span style="color: #000000">عناصر من النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi>، والتي يمكن ملاحظتها فور إنتاجها. إذا كان المراقب والمراقب (وهو مصطلح يُستخدم بشكل عام للإشارة إلى النوع <bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;) موجودين في نفس الخيط، فإن المراقب لا يمكنه إنتاج العنصر (<bdi dir="ltr" class="odt-ltr-term">i+1</bdi>) إلا بعد أن يكون المراقب قد استهلك العنصر <bdi dir="ltr" class="odt-ltr-term">i.</bdi> وهناك حالات قليلة تكون فيها هذه البنية مفيدة. إذا لم يكن المراقب والمراقب في نفس الخيط، فإن المراقب ومراقبه يتصرفان بشكل مستقل: يصدر المراقب وفقًا لسرعته الخاصة ويستهلك المراقب وفقًا لسرعته الخاصة. هنا تكمن قيمة المكتبة. حتى الآن، لم نناقش سوى مراقب واحد. في الواقع، يمكن أن يكون للمراقب أي عدد من المراقبين.</span></p>
-<p><a id="refheading104080374082361"></a></p>
-<h2 id="21">2.1. <span style="color: #4f81bd">بنية التطبيق المثال</span></h2>
-<p>يتميز التطبيق النموذجي بالبنية التالية:</p>
-<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>كانت أولى تجاربي مع <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> من خلال الدورات التدريبية والبرامج التعليمية التي عثرت عليها على الإنترنت. وبصرف النظر عن أن النظرية كانت تستخدم مفاهيم لم أكن معتادًا عليها وكنت أجد صعوبة في فهمها، فإنني لم أكن أرى على الإطلاق ما الفائدة منها في الحياة الواقعية. لذلك سنبدأ بتقديم مثال (آمل أن يكون بسيطًا) يوضح كيف أن استخدام <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> يؤدي إلى تبسيط حقيقي في كتابة الكود، ومن هناك سنحاول تحديد العناصر المهمة في هذه المكتبة.</p>
+<p><span style="color: #000000">تعتمد مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> على المفهوم التالي: يتم مراقبة تدفق العناصر من النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi> </span><strong><bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;</strong> <span style="color: #000000">بواسطة مشترك واحد أو أكثر (مشتركين، مراقبين، مستهلكين) </span><strong><bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;</strong><span style="color: #000000">. تسمح مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> بتشغيل تدفق </span><strong><bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;</strong> <span style="color: #000000">في مؤشر ترابط <bdi dir="ltr" class="odt-ltr-term">T1</bdi> ومراقبه </span><strong><bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;</strong> <span style="color: #000000">في مؤشر ترابط <bdi dir="ltr" class="odt-ltr-term">T2</bdi> دون أن يضطر المطوريضطر إلى القلق بشأن إدارة دورة حياة هذه الخيوط والمشكلات الصعبة بطبيعتها، مثل مشاركة البيانات بين الخيوط ومزامنتها لتنفيذ مهمة شاملة. وبالتالي، فهي تسهل البرمجة غير المتزامنة.</span></p>
+<p><span style="color: #000000">ينتج تدفق </span><strong><span style="color: #000000"><bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt; </span></strong><span style="color: #000000">عناصر من النوع <bdi dir="ltr" class="odt-ltr-term">T</bdi>، والتي يمكن ملاحظتها فور إنتاجها. إذا كان المراقب والمراقب (وهو مصطلح يُستخدم بشكل غير دقيق للإشارة إلى النوع <bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">T</bdi>&gt;) موجودين في نفس الخيط، فإن المراقب لا يمكنه إنتاج العنصر (<bdi dir="ltr" class="odt-ltr-term">i+1</bdi>) إلا بعد أن يكون المراقب قد استهلك العنصر <bdi dir="ltr" class="odt-ltr-term">i.</bdi> وهناك حالات قليلة تكون فيها هذه البنية ذات فائدة. إذا لم يكن المراقب والمراقب عليه موجودين في نفس الخيط، فإن المراقب عليه ومراقبه يتصرفان بشكل مستقل: المراقب عليه ينتج وفقًا لوتيرته الخاصة، والمراقب يستهلك وفقًا لوتيرته الخاصة. وهنا تكمن فائدة المكتبة. لقد تحدثنا حتى الآن عن مراقب واحد. في الواقع، يمكن أن يكون للمراقب عليه أي عدد من المراقبين.</span></p>
+<p><span id="refheading104080374082361" name="refheading104080374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="21">2.1. <span style="color: #4f81bd">بنية التطبيق النموذجي</span></h2>
+<p>تتميز بنية التطبيق النموذجي بما يلي:</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
 <ul>
-  <li>في [1]، تقوم طبقة الخدمة بإنشاء قوائم من الأرقام العشوائية. تعمل هذه الطبقة في نفس الخيط الذي تعمل فيه طريقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] التي تستخدمها. ثم تقوم بإنشاء أرقامها بشكل متزامن؛
+  <li>في [1]، تقوم طبقة الخدمة بتوفير قوائم من الأرقام العشوائية. يتم تنفيذ هذه الطبقة في نفس الخيط الذي تعمل فيه الطريقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] التي تستخدمها. وبذلك، فإنها توفر أرقامها بشكل متزامن؛
   </li>
-  <li>في [2]، تسمح طبقة تكييف رقيقة تم تنفيذها باستخدام <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> بتقديم تنفيذ غير متزامن لنفس الخدمة إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>]: يمكن أن تعمل هذه الخدمة في مؤشر ترابط مختلف عن طريقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] التي تستخدمها؛
+  <li>في [2]، تسمح طبقة تكييف رقيقة مُنفَّذة باستخدام <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> بتقديم تنفيذ غير متزامن لنفس الخدمة إلى الطبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>]: ويمكن تنفيذ هذا التنفيذ في مؤشر ترابط مختلف عن مؤشر ترابط الطريقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] التي تستخدمه؛
   </li>
-  <li>الاستدعاء [4] متزامن، في حين أن الاستدعاءات [5-6] غير متزامنة؛
+  <li>الاستدعاء [4] متزامن، في حين أن الاستدعاء [5-6] غير متزامن؛
   </li>
 </ul>
 
-<p>ما نريد توضيحه هنا هو أن مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> تسهل تحويل واجهة <strong>متزامنة</strong> إلى واجهة <strong>غير</strong> متزامنة. لماذا هذا مفيد؟ تتم معالجة الأحداث في واجهة <bdi dir="ltr" class="odt-ltr-term">Swing</bdi> في مؤشر ترابط يُشار إليه عادةً باسم <em>حلقة الأحداث</em>. يتم وضع الأحداث في قائمة انتظار ومعالجتها واحدة تلو الأخرى. لا يمكن معالجة الحدث <bdi dir="ltr" class="odt-ltr-term">Ei+1</bdi> إلا بعد معالجة الحدث السابق <bdi dir="ltr" class="odt-ltr-term">Ei</bdi> بالكامل. لذلك من المهم أن تكون معالجة الأحداث قصيرة قدر الإمكان حتى تظل واجهة المستخدم الرسومية (<bdi dir="ltr" class="odt-ltr-term">GUI</bdi>) سريعة الاستجابة. في بعض الأحيان، قد يستغرق معالجة الحدث وقتًا طويلاً. ويحدث هذا إذا كانت المعالجة تتضمن الوصول إلى الشبكة. إذا كنا لا نريد تجميد واجهة المستخدم الرسومية بطريقة غير مقبولة للمستخدم، فيجب تنفيذ عمليات الشبكة هذه في خيوط منفصلة عن <em>حلقة الأحداث</em> لتحريرها. وهذا يقودنا إلى مجال البرمجة المتزامنة (حيث تعمل خيوط متعددة بالتوازي)، والتي تعتبر صعبة بحق. توفر مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> حلاً بسيطًا وأنيقًا لهذه المشكلة.</p>
-<p>لمحاكاة العمليات طويلة الأمد، تقدم الخدمة في المثال أرقامها العشوائية بعد تأخير معين حتى نتمكن من ملاحظة سلوك واجهة المستخدم الرسومية.</p>
-<p><a id="refheading104082374082361"></a></p>
-<h2 id="22">2.2. <span style="color: #4f81bd">الملف القابل للتنفيذ</span></h2>
-<p>يوجد الملف القابل للتنفيذ لتطبيق المثال في مجلد [<bdi dir="ltr" class="odt-ltr-term">dvp/executables</bdi>] ضمن الأمثلة:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000083000000675286CE78.png" width="92" height="72" style="display:inline-block; margin:4px;width:2.431cm;height:1.91cm;" class="odt-zoomable" data-zoom-src="images/1000000000000083000000675286CE78.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002250000012749324B0E.png" width="384" height="207" style="display:inline-block; margin:4px;width:10.171cm;height:5.465cm;" class="odt-zoomable" data-zoom-src="images/10000000000002250000012749324B0E.png" /></td></tr></table>
+<p>ما نريد توضيحه هنا هو أن مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> تتيح تحويل واجهة <strong>متزامنة</strong> إلى واجهة <strong>غير متزامنة</strong> بسهولة. لماذا يعد هذا مفيدًا؟ تُعالج أحداث واجهة <bdi dir="ltr" class="odt-ltr-term">Swing</bdi> في مؤشر ترابط يُعرف عمومًا باسم <em>«حلقة الأحداث» (<bdi dir="ltr" class="odt-ltr-term">event loop</bdi></em>). تُوضع الأحداث في قائمة انتظار وتُعالج واحدة تلو الأخرى. لا يمكن معالجة الحدث <bdi dir="ltr" class="odt-ltr-term">Ei+1</bdi> إلا بعد الانتهاء تمامًا من معالجة الحدث السابق <bdi dir="ltr" class="odt-ltr-term">Ei.</bdi> لذا، من المهم أن تكون مدة معالجة الحدث أقصر ما يمكن حتى تظل الواجهة الرسومية سريعة الاستجابة. في بعض الأحيان، قد تستغرق معالجة الحدث وقتًا طويلاً. ويحدث ذلك إذا كانت هذه المعالجة تتطلب الوصول إلى الشبكة. وإذا أردنا تجنب تجميد واجهة المستخدم الرسومية بطريقة غير مقبولة بالنسبة للمستخدم، فيجب أن تتم عمليات الوصول إلى الشبكة هذه في خيوط منفصلة عن <em>حلقة الأحداث</em> لتحريرها. وهنا ندخل في مجال البرمجة المتزامنة (حيث يتم تنفيذ عدة خيوط بالتوازي)، والتي تُعتبر بحق صعبة. وتقدم مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> حلاً بسيطًا وأنيقًا لهذه المشكلة.</p>
+<p>لمحاكاة العمليات التي تستغرق وقتًا طويلاً، تقوم الخدمة الواردة في المثال بتقديم أرقامها العشوائية بعد فترة انتظار معينة حتى نتمكن من ملاحظة سلوك واجهة المستخدم الرسومية.</p>
+<p><span id="refheading104082374082361" name="refheading104082374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="22-lexecutable">2.2. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">L</bdi>&#x27;<bdi dir="ltr" class="odt-ltr-term">exécutable</bdi></span></h2>
+<p>يوجد الملف القابل للتنفيذ لتطبيق المثال في المجلد [<bdi dir="ltr" class="odt-ltr-term">dvp/executables</bdi>] ضمن الأمثلة:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000083000000675286CE78.png" width="92" height="72" style="display:inline-block; margin:4px;width:2.431cm;height:1.91cm;" class="odt-zoomable" data-zoom-src="images/1000000000000083000000675286CE78.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002250000012749324B0E.png" width="384" height="206" style="display:inline-block; margin:4px;width:10.171cm;height:5.459cm;" class="odt-zoomable" data-zoom-src="images/10000000000002250000012749324B0E.png" /></td></tr></table>
 
-<p>هناك طرق مختلفة لتشغيل أرشيف [<bdi dir="ltr" class="odt-ltr-term">swing-01</bdi>] اعتمادًا على تكوين الجهاز المستخدم لتشغيله. على سبيل المثال، يمكنك اتباع الخطوات [1-3]. سيؤدي ذلك إلى عرض واجهة المستخدم الرسومية التالية:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E918B6D6A5.png" width="460" height="303" style="display:inline-block; margin:4px;width:12.183cm;height:8.029cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E918B6D6A5.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p>هناك طرق متنوعة لتشغيل الملف المضغوط [<bdi dir="ltr" class="odt-ltr-term">swing-01</bdi>] وفقًا لإعدادات الجهاز المستخدم لتشغيله. يمكن، على سبيل المثال، اتباع الإجراء [1-3]. عندئذٍ تظهر واجهة المستخدم الرسومية التالية:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E918B6D6A5.png" width="460" height="303" style="display:inline-block; margin:4px;width:12.183cm;height:8.027cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E918B6D6A5.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
 <ul>
-  <li>تحتوي الواجهة على علامتي تبويب [1-2]: الأولى [<bdi dir="ltr" class="odt-ltr-term">Request</bdi>] لإرسال طلب إلى خدمة مولد الأرقام العشوائية، والأخرى [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>] لعرض الأرقام المستلمة؛
+  <li>تحتوي الواجهة على علامتي تبويب [1-2]، إحداهما [<bdi dir="ltr" class="odt-ltr-term">Request</bdi>] مخصصة لطلب خدمة توليد الأرقام العشوائية، والأخرى [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>] مخصصة لعرض الأرقام المستلمة؛
   </li>
-  <li>في [3]، تحدد عدد الطلبات التي تريد إرسالها إلى الخدمة؛
+  <li>في [3]، يتم تحديد عدد الطلبات التي نريد إرسالها إلى الخدمة؛
   </li>
-  <li>في [4]، تحدد نطاق توليد الأرقام المطلوب [<bdi dir="ltr" class="odt-ltr-term">a,b</bdi>]؛
+  <li>في [4]، يُحدد النطاق [<bdi dir="ltr" class="odt-ltr-term">a,b</bdi>] لتوليد الأرقام المطلوبة؛
   </li>
-  <li>في [5]، سيكون عدد القيم التي تعيدها الخدمة رقمًا عشوائيًا ضمن الفاصل [<bdi dir="ltr" class="odt-ltr-term">minCount, maxCount</bdi>] الذي يحدده المستخدم؛
+  <li>في [5]، سيكون عدد القيم التي ترسلها الخدمة رقمًا عشوائيًا ضمن النطاق [<bdi dir="ltr" class="odt-ltr-term">minCount, maxCount</bdi>] الذي يحدده المستخدم؛
   </li>
-  <li>في [6]، قبل إرجاع استجابتها، ستنتظر الخدمة <i>تأخيرًا </i>يبلغ ميلي ثانية، حيث يكون<i> التأخير </i>رقمًا عشوائيًا ضمن النطاق المحدد من قبل المستخدم [<bdi dir="ltr" class="odt-ltr-term">minDelay, maxDelay</bdi>]؛
+  <li>في [6]، قبل إرجاع الرد، ستنتظر الخدمة <i><bdi dir="ltr" class="odt-ltr-term">delay</bdi> </i>مللي ثانية، حيث <i><bdi dir="ltr" class="odt-ltr-term">delay</bdi> </i>هو عدد عشوائي ضمن النطاق [<bdi dir="ltr" class="odt-ltr-term">minDelay, maxDelay</bdi>] الذي يحدده المستخدم؛
   </li>
-  <li>بشكل افتراضي، ستستخدم طبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] الواجهة المتزامنة للخدمة. لاستخدام الطبقة غير المتزامنة، سيقوم المستخدم بتحديد [7]. في هذه الحالة، ستعمل خدمة التوليد في خيوط منفصلة عن <i>حلقة أحداث</i> واجهة المستخدم الرسومية. توفر مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> استراتيجيات متنوعة لتوليد هذه الخيوط. يمكن للمستخدم تحديد استراتيجيته في [8]؛
+  <li>بشكل افتراضي، ستتصل الطبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] بالواجهة المتزامنة للخدمة. وللتواصل مع الطبقة غير المتزامنة، سيقوم المستخدم بتحديد [7]. في هذه الحالة، ستُنفَّذ خدمة التوليد في خيوط منفصلة عن <i>حلقة الأحداث </i>الخاصة بالواجهة الرسومية. توفر مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> استراتيجيات متنوعة لتوليد هذه الخيوط. يمكن للمستخدم اختيار استراتيجيته في [8]؛
   </li>
   <li>يتم إنشاء الأرقام باستخدام الزر [9]؛
   </li>
 </ul>
 
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9A5AA9CE8.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9A5AA9CE8.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9A5AA9CE8.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9A5AA9CE8.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
 <ul>
-  <li>[10] يعرض النتائج. سنشرح هيكلها؛
+  <li>في [10]، عرض النتائج. سنشرح هيكل هذه النتائج؛
   </li>
   <li>في [11]، عدد النتائج التي تم الحصول عليها؛
   </li>
-  <li>في [12]، وقت التنفيذ بالمللي ثانية؛
+  <li>في [12]، مدة التنفيذ بالمللي ثانية؛
   </li>
-  <li>في [13]، يتوفر للمستخدم خيار إلغاء التنفيذ؛
+  <li>في [13]، يمكن للمستخدم إلغاء التنفيذ؛
   </li>
 </ul>
 
-<p>كل نتيجة لها التنسيق التالي:</p>
+<p>تتخذ كل نتيجة الشكل التالي:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>{&quot;idClient&quot;:0,&quot;serviceResponse&quot;:{&quot;delay&quot;:412,&quot;aleas&quot;:[146,115,128,174,159,112,162,127],&quot;executedOn&quot;:&quot;RxComputationThreadPool-6&quot;},&quot;observedOn&quot;:&quot;AWT-EventQueue-0&quot;,&quot;requestAt&quot;:&quot;02:42:47:708&quot;,&quot;responseAt&quot;:&quot;02:42:52:931&quot;}
 </code></pre></div>
 <ul>
-  <li>[<bdi dir="ltr" class="odt-ltr-term">idClient</bdi>]: معرف الطلب. لاحظ أنه يتم إرسال طلبات متعددة إلى خدمة التوليد؛
+  <li>[<bdi dir="ltr" class="odt-ltr-term">idClient</bdi>]: رقم الطلب. تجدر الإشارة إلى أنه يتم إرسال عدة طلبات إلى خدمة الإنشاء؛
   </li>
-  <li>[<bdi dir="ltr" class="odt-ltr-term">delay</bdi>]: وقت الانتظار بالمللي ثانية الذي لاحظته الخدمة قبل إرسال نتيجتها؛
+  <li>[<bdi dir="ltr" class="odt-ltr-term">delay</bdi>]: وقت الانتظار بالمللي ثانية الذي سجلته الخدمة قبل إرسال النتيجة؛
   </li>
-  <li>[<bdi dir="ltr" class="odt-ltr-term">aleas</bdi>]: الأرقام العشوائية التي أعادتها الخدمة؛
+  <li>[<bdi dir="ltr" class="odt-ltr-term">aleas</bdi>]: الأرقام العشوائية التي أرسلتها الخدمة؛
   </li>
-  <li>[<bdi dir="ltr" class="odt-ltr-term">executedOn</bdi>]: اسم الخيط الذي تم تشغيل الخدمة فيه؛
+  <li>[<bdi dir="ltr" class="odt-ltr-term">executedOn</bdi>]: اسم الخيط الذي تم فيه تنفيذ الخدمة؛
   </li>
-  <li>[<bdi dir="ltr" class="odt-ltr-term">observedOn</bdi>]: اسم مؤشر الترابط الذي عرض النتيجة. مع واجهة <bdi dir="ltr" class="odt-ltr-term">Swing</bdi>، لا يمكن أن يكون هذا سوى مؤشر <i>ترابط حلقة </i>الأحداث، وهنا [<bdi dir="ltr" class="odt-ltr-term">AWT-EventQueue-0</bdi>]؛
+  <li>[<bdi dir="ltr" class="odt-ltr-term">observedOn</bdi>]: اسم الخيط الذي عرض النتيجة. مع واجهة <bdi dir="ltr" class="odt-ltr-term">Swing</bdi>، لا يمكن أن يكون هذا سوى خيط <i>حلقة </i>الأحداث، وهو هنا [<bdi dir="ltr" class="odt-ltr-term">AWT-EventQueue-0</bdi>]؛
   </li>
-  <li>[<bdi dir="ltr" class="odt-ltr-term">requestAt</bdi>]: وقت الطلب بالتنسيق [ساعات:دقائق:ثوانٍ:مللي ثانية]؛
+  <li>[<bdi dir="ltr" class="odt-ltr-term">requestAt</bdi>]: وقت الطلب بالصيغة [<bdi dir="ltr" class="odt-ltr-term">heures:minutes:secondes:millisecondes</bdi>]؛
   </li>
-  <li>[<bdi dir="ltr" class="odt-ltr-term">responseAt</bdi>]: وقت استلام النتائج بنفس التنسيق؛
+  <li>[<bdi dir="ltr" class="odt-ltr-term">responseAt</bdi>]: وقت استلام النتائج بنفس الصيغة؛
   </li>
 </ul>
 
-<p>سنقدم الآن مقتطفات الكود اللازمة لفهم المثال.</p>
-<p><a id="refheading31250117925167"></a></p>
+<p>سنعرض الآن أجزاء الكود المفيدة لفهم المثال.</p>
+<p><span id="refheading31250117925167" name="refheading31250117925167" class="odt-bookmark-anchor"></span></p>
 <h2 id="23">2.3. <span style="color: #4f81bd">الواجهة المتزامنة</span></h2>
-<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
 <p>تقدم طبقة الخدمة [1] الواجهة التالية:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">interface</span><span style="color:#000000"> IService {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// random numbers in [a,b]</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// n numbers are generated with random n in the interval [minCount, maxCount]</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// numbers are generated after a delay of milliseconds,</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// where [delay] is a random number in the range [minDelay, maxDelay]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// أرقام عشوائية في [a,b]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// يتم توليد n أرقام عشوائية في النطاق [minCount, maxCount]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// يتم توليد الأعداد بعد انتظار مدته delay مللي ثانية،</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// حيث [delay] هو عدد عشوائي في النطاق [minDelay, maxDelay]</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> ServiceResponse getAleas(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>[<bdi dir="ltr" class="odt-ltr-term">ServiceResponse</bdi>] كما يلي:</p>
+<p>الاستجابة [<bdi dir="ltr" class="odt-ltr-term">ServiceResponse</bdi>] هي كما يلي:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> ServiceResponse {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// service waiting time</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// فترة انتظار الخدمة</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#0000c0">delay</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// random numbers</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// أرقام عشوائية</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> List&lt;Integer&gt; </span><span style="color:#0000c0">aleas</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// execution thread</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// خيط التنفيذ</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">executedOn</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// manufacturers</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// منشئات</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> ServiceResponse(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">delay</span><span style="color:#000000">, List&lt;Integer&gt; </span><span style="color:#6a3e3e">aleas</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000c0">executedOn</span><span style="color:#000000"> = Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">delay</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">delay</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">aleas</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">aleas</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// getters and setters</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// المنشورات والمُعيّنات</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>تتكون الإجابة من ثلاثة أجزاء:</p>
+<p>تتكون الإجابة من ثلاثة عناصر:</p>
 <ul>
-  <li>السطر 6: الأرقام العشوائية التي تم إنشاؤها؛
+  <li>السطر 6: الأرقام العشوائية التي تم توليدها؛
   </li>
-  <li>السطر 4: وقت الانتظار الذي تلاحظه الخدمة قبل إرجاع نتيجتها؛
+  <li>السطر 4: فترة الانتظار التي يلتزم بها الخدمة قبل إرجاع النتيجة؛
   </li>
   <li>السطر 8: مؤشر ترابط تنفيذ الخدمة؛
   </li>
 </ul>
-<p><a id="refheading36591510222748"></a></p>
+
+<p><span id="refheading36591510222748" name="refheading36591510222748" class="odt-bookmark-anchor"></span></p>
 <h2 id="24">2.4. <span style="color: #4f81bd">الاستدعاء المتزامن</span></h2>
-<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
-<p>سنقوم الآن بتفصيل الاستدعاء المتزامن [4] الذي تقوم به طبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] للخدمة [1]:</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>نستعرض الآن بالتفصيل الاستدعاء المتزامن [4] الذي تقوم به الطبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] إلى الخدمة [1]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doGenerateWithService() {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// start waiting</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// بداية الانتظار</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    beginWaiting();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
@@ -938,136 +939,136 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (JsonProcessingException | RuntimeException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// end waiting</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// نهاية الانتظار</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">    endWaiting();</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
 <ul>
-  <li>الأسطر 5–12: الحلقة التي تعالج الطلبات [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] التي قدمها المستخدم؛
+  <li>الأسطر 5-12: حلقة تنفيذ طلبات [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] التي يطلبها المستخدم؛
   </li>
-  <li>السطر 8: [<bdi dir="ltr" class="odt-ltr-term">service</bdi>] هو تنفيذ واجهة [<bdi dir="ltr" class="odt-ltr-term">IService</bdi>] المتزامنة المعروضة في القسم<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a>؛
+  <li>السطر 8: [<bdi dir="ltr" class="odt-ltr-term">service</bdi>] هو تنفيذ الواجهة المتزامنة [<bdi dir="ltr" class="odt-ltr-term">IService</bdi>] المذكورة في الفقرة<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a>؛
   </li>
-  <li>السطر 10: [<bdi dir="ltr" class="odt-ltr-term">model</bdi>] هو النموذج الذي يعرضه مكون <bdi dir="ltr" class="odt-ltr-term">JList</bdi> في علامة التبويب [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>]. عناصر هذا النموذج هي سلاسل <bdi dir="ltr" class="odt-ltr-term">JSON</bdi> لعناصر من النوع [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] على النحو التالي:
+  <li>السطر 10: [<bdi dir="ltr" class="odt-ltr-term">model</bdi>] هو النموذج الذي يعرضه المكون <bdi dir="ltr" class="odt-ltr-term">JList</bdi> في علامة التبويب [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>]. عناصر هذا النموذج هي سلاسل <bdi dir="ltr" class="odt-ltr-term">jSON</bdi> من العناصر من النوع [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] التالية:
   </li>
 </ul>
 
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> UiResponse {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// customer id</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// معرف العميل</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#0000c0">idClient</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// service response</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// استجابة الخدمة</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ServiceResponse </span><span style="color:#0000c0">serviceResponse</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// observation thread name</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// اسم مؤشر الترابط المراقب</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">observedOn</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// query time</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// وقت الطلب</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">requestAt</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// response time</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// وقت الرد</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">responseAt</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// manufacturers</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// المنشئات</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> UiResponse() {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000c0">observedOn</span><span style="color:#000000"> = Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000c0">requestAt</span><span style="color:#000000"> = getTimeStamp();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// private methods</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// الطرق الخاصة</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String getTimeStamp() {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> SimpleDateFormat(</span><span style="color:#2a00ff">&quot;hh:mm:ss:SSS&quot;</span><span style="color:#000000">).format(Calendar.</span><span style="font-style:italic;color:#000000">getInstance</span><span style="color:#000000">().getTime());</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// getters and setters</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// المنشورات والمُعيّنات</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
 <ul>
-  <li>السطر 6: الرد من خدمة توليد الأرقام؛
+  <li>السطر 6: رد خدمة توليد الأرقام؛
   </li>
-  <li>السطر 4: رقم الطلب الذي يتم الرد عليه؛
+  <li>السطر 4: رقم الطلب الذي تم الرد عليه؛
   </li>
-  <li>السطر 8: مؤشر الترابط الذي يعرض هذا الرد. كما ذكرنا، سيكون هذا دائمًا مؤشر ترابط<i> حلقة </i>الأحداث؛
+  <li>السطر 8: مؤشر ترابط عرض هذا الرد. وكما ذكرنا سابقًا، سيكون هذا دائمًا مؤشر ترابط <i>حلقة </i>الأحداث؛
   </li>
-  <li>السطران 10 و 12: وقت الطلب ووقت الرد؛
+  <li>السطران 10 و12: وقت الطلب ووقت الرد؛
   </li>
 </ul>
-<p><a id="refheading104084374082361"></a></p>
-<h2 id="25">2.5. <span style="color: #4f81bd">اختبار المكالمات المتزامنة</span></h2>
-<p>نقوم بتشغيل التكوين التالي:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9C98F6240.png" width="479" height="316" style="display:inline-block; margin:4px;width:12.668cm;height:8.348cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9C98F6240.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>نحصل على النتائج التالية في علامة التبويب [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>]:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E90557285B.png" width="479" height="316" style="display:inline-block; margin:4px;width:12.668cm;height:8.348cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E90557285B.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p><span id="refheading104084374082361" name="refheading104084374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="25">2.5. <span style="color: #4f81bd">اختبارات المكالمات المتزامنة</span></h2>
+<p>نقوم بتنفيذ التكوين التالي:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9C98F6240.png" width="479" height="315" style="display:inline-block; margin:4px;width:12.668cm;height:8.347cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9C98F6240.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>ونحصل على النتائج التالية في علامة التبويب [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>]:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E90557285B.png" width="479" height="315" style="display:inline-block; margin:4px;width:12.668cm;height:8.347cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E90557285B.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
 <ul>
-  <li>في [1-2]، تلقينا بالفعل 10 استجابات كما هو مطلوب. تم إدراجها في الموضع الأول حسب ترتيب وصولها. يمكننا أن نرى أنها تم استلامها بترتيب الطلبات؛
+  <li>في [1-2]، حصلنا بالفعل على 10 استجابات كما كان مطلوبًا. وقد تم إدراجها في المرتبة الأولى حسب ترتيب وصولها. ونلاحظ أنها تم الحصول عليها حسب ترتيب الطلبات؛
   </li>
-  <li>تم تنفيذها جميعًا وعرضها في مؤشر <i>ترابط حلقة الأحداث </i>[<bdi dir="ltr" class="odt-ltr-term">AWT-EventQueue-0</bdi>]. وبالتالي، تم تنفيذ الطلبات واحدًا تلو الآخر في هذا المؤشر. لم تكن هناك طلبات متزامنة؛
+  <li>وقد تم تنفيذها جميعًا وعرضها في مؤشر ترابط <i>حلقة الأحداث </i>[<bdi dir="ltr" class="odt-ltr-term">AWT-EventQueue-0</bdi>]. وبالتالي، تم تنفيذ الطلبات واحدًا تلو الآخر في هذا المؤشر. لم تكن هناك أي طلبات متزامنة؛
   </li>
-  <li>ما لا يظهر هنا هو أن <b>واجهة المستخدم الرسومية تتجمد </b>أثناء التنفيذ<b>. </b>على سبيل المثال، لا توجد طريقة للوصول إلى علامة التبويب [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>] لعرض الردود الواردة أو لإيقاف التنفيذ باستخدام الزر [<bdi dir="ltr" class="odt-ltr-term">Cancel</bdi>]. حتى لو كان هذا الزر موجودًا في علامة التبويب [<bdi dir="ltr" class="odt-ltr-term">Request</bdi>]، لكان غير قابل للاستخدام. في الواقع، سيكون هناك حدثان:
+  <li>ما لا يظهر هنا هو أن <b>واجهة المستخدم الرسومية تتجمد </b>أثناء التنفيذ<b>. </b>على سبيل المثال، لا توجد طريقة للوصول إلى علامة التبويب [<bdi dir="ltr" class="odt-ltr-term">Response</bdi>] لمشاهدة وصول الردود أو إيقاف التنفيذ باستخدام الزر [<bdi dir="ltr" class="odt-ltr-term">Annuler</bdi>]. وحتى لو كان هذا الزر موجودًا في علامة التبويب [<bdi dir="ltr" class="odt-ltr-term">Request</bdi>]، لكان غير قابل للاستخدام. ففي هذه الحالة، سيكون هناك حدثان:
     <ul>
-      <li>النقر على زر [<bdi dir="ltr" class="odt-ltr-term">Generate</bdi>]؛
+      <li>النقر على الزر [<bdi dir="ltr" class="odt-ltr-term">Générer</bdi>]؛
       </li>
-      <li>النقر على زر [<bdi dir="ltr" class="odt-ltr-term">Cancel</bdi>]؛
+      <li>النقر على الزر [<bdi dir="ltr" class="odt-ltr-term">Annuler</bdi>]؛
       </li>
     </ul>
   </li>
 </ul>
 
-<p>لا تتم معالجة النقر على زر [<bdi dir="ltr" class="odt-ltr-term">Cancel</bdi>] إلا بعد انتهاء العملية التي تم تشغيلها بالنقر على زر [<bdi dir="ltr" class="odt-ltr-term">Generate</bdi>]. لقد رأينا للتو أن هذه العملية شغلت مؤشر ترابط <em>حلقة الأحداث</em> طوال مدة التنفيذ، مما منع معالجة النقر على زر [<bdi dir="ltr" class="odt-ltr-term">Cancel</bdi>]. هذا هو عادةً نوع الموقف الذي يمكن أن يوفر فيه <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> تحسينًا كبيرًا؛</p>
-<p><a id="refheading104086374082361"></a></p>
-<h2 id="26">2.6. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">الواجهة غير المتزامنة وتنفيذها</span></strong></span></h2>
-<p>سنلقي الآن نظرة على واجهة الطبقة [2] وتنفيذها باستخدام <bdi dir="ltr" class="odt-ltr-term">Rx.</bdi> لن يكون هذا واضحًا على الفور. نريد ببساطة تسليط الضوء على بساطة الكود في هذا التنفيذ.</p>
-<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>ولا تتم معالجة النقر على الزر [<bdi dir="ltr" class="odt-ltr-term">Annuler</bdi>] إلا بعد انتهاء العملية التي تم تشغيلها بالنقر على الزر [<bdi dir="ltr" class="odt-ltr-term">Générer</bdi>]. لقد رأينا للتو أن هذه العملية كانت تشغل مؤشر ترابط <em>حلقة الأحداث</em> طوال مدة التنفيذ، مما منع معالجة النقر على الزر [<bdi dir="ltr" class="odt-ltr-term">Annuler</bdi>]. هذا هو النوع النموذجي من المواقف التي يمكن أن يحقق فيها <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> تحسناً ملحوظاً؛</p>
+<p><span id="refheading104086374082361" name="refheading104086374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="26">2.6. <span style="color: #4f81bd"><strong>الواجهة غير المتزامنة وتنفيذها</strong></span></h2>
+<p>ننتقل الآن إلى واجهة الطبقة [2] وكذلك إلى تنفيذها باستخدام <bdi dir="ltr" class="odt-ltr-term">Rx.</bdi> لن تكون هذه الواجهة مفهومة على الفور. نريد ببساطة إبراز بساطة كود هذا التنفيذ.</p>
 <p>الواجهة غير المتزامنة هي كما يلي:</p>
-<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">interface</span><span style="color:#000000"> IRxService {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// random numbers in [a,b]</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// n numbers are generated with random n in the interval [minCount, maxCount]</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// numbers are generated after a delay of milliseconds,</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// where [delay] is a random number in the range [minDelay, maxDelay]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// أرقام عشوائية في [a,b]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// يتم توليد n أعداد عشوائية في النطاق [minCount, maxCount]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// يتم توليد الأعداد بعد انتظار مدته delay مللي ثانية،</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// حيث [delay] هو عدد عشوائي في النطاق [minDelay, maxDelay]</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>فيما يلي الاختلافات عن الواجهة المتزامنة المعروضة في القسم<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a>:</p>
+<p>فيما يلي الاختلافات عن الواجهة المتزامنة التي تم عرضها في الفقرة<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a>:</p>
 <ul>
-  <li>أصبحت فئة [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] المعروضة في القسم<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a> الآن جزءًا من معلمات طريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] (السطر 6). والسبب في ذلك هو أن الطلبات تعمل الآن بشكل متوازٍ وأن الخدمة تنتظر فترة زمنية عشوائية قبل إرجاع النتيجة، وبالتالي لن تصلنا الاستجابات بترتيب الطلبات. لذلك، نقوم بتمرير كائن [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>]، الذي يحتوي، من بين معلومات أخرى، على معرف الطلب:
+  <li>أصبحت الفئة [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] المذكورة في الفقرة<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a> الآن جزءًا من معلمات الطريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] (السطر 6). والسبب في ذلك هو أنه، نظرًا لأن الطلبات تُنفَّذ الآن بشكل متوازٍ وأن الخدمة تنتظر فترة زمنية عشوائية قبل إرجاع نتيجتها، فإن الردود لن تصل إلينا بترتيب الطلبات. لذا، نقوم بتمرير الكائن [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] الذي يحتوي، من بين معلومات أخرى، على رقم الطلب:
   </li>
 </ul>
 
 <div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// id du client (requête)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// معرف العميل (الطلب)</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#0000c0">idClient</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// réponse du service</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// استجابة الخدمة</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ServiceResponse </span><span style="color:#0000c0">serviceResponse</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// nom du thread d&#x27;observation</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// اسم مؤشر الترابط المراقب</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">observedOn</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// heure de la requête</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// وقت الطلب</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">requestAt</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// heure de la réponse</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// وقت الرد</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">responseAt</span><span style="color:#000000">;</span></span></span>
 </code></pre></div>
 
 <ul>
-  <li>نوع الاستجابة للخدمة غير المتزامنة هو من النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>&gt;]. يتم توفير النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;&gt;] بواسطة مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx.</bdi> تشير النتيجة [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>&gt;] إلى أن الطريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] توفر دفقًا من القيم من النوع [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>]، والتي يتم دفعها واحدة تلو الأخرى إلى المراقب الخاص بها؛
+  <li>نوع استجابة الخدمة غير المتزامنة هو [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>&gt;]. أما النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;&gt;] فيتم توفيره بواسطة مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx.</bdi> تشير النتيجة من النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>&gt;] إلى أن الطريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] توفر تدفقًا من القيم من النوع [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>]، وهي قيم يتم <b>دفعها </b>(<bdi dir="ltr" class="odt-ltr-term">pushed</bdi>) واحدة تلو الأخرى إلى المراقب الخاص بها؛
   </li>
 </ul>
 
-<p>الآن دعونا نلقي نظرة على تنفيذ هذه الواجهة:</p>
+<p>لنلقِ نظرة الآن على تنفيذ هذه الواجهة:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> RxService </span><span style="font-weight:bold;color:#7f0055">implements</span><span style="color:#000000"> IRxService {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// service</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// الخدمة</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> IService </span><span style="color:#0000c0">service</span><span style="color:#000000">;</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// manufacturer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// المُنشئ</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> RxService(IService </span><span style="color:#6a3e3e">service</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">service</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">service</span><span style="color:#000000">;</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content"> </span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> Observable.</span><span style="font-style:italic;color:#000000">create</span><span style="color:#000000">(</span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000"> -&gt; {</span></span></span>
@@ -1085,38 +1086,38 @@
 </code></pre></div>
 
 <ul>
-  <li>الأسطر 7–9: نزود المنشئ بإشارة إلى الواجهة المتزامنة [<bdi dir="ltr" class="odt-ltr-term">IService</bdi>]. ستتولى هذه الواجهة إنشاء الأرقام العشوائية؛
+  <li>الأسطر 7-9: يتم تزويد المنشئ بإشارة إلى الواجهة المتزامنة [<bdi dir="ltr" class="odt-ltr-term">IService</bdi>]. وهي التي ستتولى مهمة توليد الأرقام العشوائية؛
   </li>
-  <li>يتم إنشاء المراقب الذي ترجعته الطريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] بواسطة الطريقة الثابتة [<bdi dir="ltr" class="odt-ltr-term">Observable.create</bdi>]. تسمح لنا هذه الطريقة ببناء تنفيذ <b>غير متزامن </b>من تنفيذ <b>متزامن</b>؛
+  <li>يتم إنشاء المراقب الذي ترجعها الطريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] بواسطة الطريقة الثابتة [<bdi dir="ltr" class="odt-ltr-term">Observable.create</bdi>]. وهذه الطريقة هي التي تسمح بإنشاء تنفيذ <b>غير متزامن </b>انطلاقًا من تنفيذ <b>متزامن</b>؛
   </li>
-  <li>السطر 13: المعلمة للطريقة الثابتة [<bdi dir="ltr" class="odt-ltr-term">Observable.create</bdi>] هي هنا دالة لامدا تأخذ نوع [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] كمعلمة، وهو مرة أخرى نوع <bdi dir="ltr" class="odt-ltr-term">Rx.</bdi> [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] هو كائن يشترك في دفق من القيم القابلة للملاحظة، أي دفق من البيانات التي يتم تسليمها بشكل غير متزامن. هنا، نستخدم ثلاث طرق لهذا المشترك:
+  <li>السطر 13: المعلمة الخاصة بالطريقة الثابتة [<bdi dir="ltr" class="odt-ltr-term">Observable.create</bdi>] هي هنا دالة لامدا تتلقى كمعلمة نوعًا [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>]، وهو أيضًا نوع <bdi dir="ltr" class="odt-ltr-term">Rx.</bdi> [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] هو كائن يشترك في تدفق من العناصر القابلة للمراقبة، أي تدفق بيانات يتم تسليمها بشكل غير متزامن. نستخدم هنا ثلاث طرق لهذا المشترك:
     <ul>
-      <li>[<bdi dir="ltr" class="odt-ltr-term">Subscriber.onNext</bdi>] لتمرير البيانات إليه (السطر 16)؛
+      <li>[<bdi dir="ltr" class="odt-ltr-term">Subscriber.onNext</bdi>] لإرسال بيانات إليه (السطر 16)؛
       </li>
       <li>[<bdi dir="ltr" class="odt-ltr-term">Subscriber.onError</bdi>] لإرسال استثناء إليه (السطر 18)؛
       </li>
-      <li>[<bdi dir="ltr" class="odt-ltr-term">Subscriber.onCompleted</bdi>] لإعلام المشترك بأن دفق البيانات قد انتهى (السطر 20)؛
+      <li>[<bdi dir="ltr" class="odt-ltr-term">Subscriber.onCompleted</bdi>] لإعلام المشترك بأن تدفق البيانات قد انتهى (السطر 20)؛
       </li>
     </ul>
   </li>
 </ul>
 
-<p>يمكن أن يكون هناك عدة مشتركين في نفس العنصر القابل للمراقبة. هنا، سيكون لدينا مشترك واحد فقط يشترك في دفق لبيانات مفردة، وهي تلك التي تم إنتاجها في السطرين 15-16. يتم إنتاج البيانات بواسطة التنفيذ المتزامن للخدمة (السطر 15) وإرجاعها إلى المشترك (السطر 16).</p>
-<p>حتى لو بقي كل هذا غامضًا إلى حد ما، لا يسع المرء إلا أن يندهش من الإيجاز الشديد لهذا التنفيذ غير المتزامن للخدمة.</p>
-<p><a id="refheading36611510222748"></a></p>
+<p>قد يكون هناك عدة مشتركين في نفس العنصر القابل للمراقبة. هنا، سيكون لدينا مشترك واحد فقط يشترك في تدفق لبيانات واحدة، وهي تلك التي يتم إنتاجها في السطرين 15-16. يتم إنتاج البيانات من خلال التنفيذ المتزامن للخدمة (السطر 15) وتسليمها إلى المشترك (السطر 16).</p>
+<p>على الرغم من أن كل هذا قد يبدو غامضًا، إلا أننا لا نستطيع إلا أن نندهش من الإيجاز الشديد لهذا التنفيذ غير المتزامن للخدمة.</p>
+<p><span id="refheading36611510222748" name="refheading36611510222748" class="odt-bookmark-anchor"></span></p>
 <h2 id="27">2.7. <span style="color: #4f81bd">الاستدعاء غير المتزامن</span></h2>
-<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
-<p>سنقوم الآن بفحص المكالمة المتزامنة [5] التي أجرتها طبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] إلى الخدمة [2]:</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>سنقوم الآن بتفصيل الاستدعاء المتزامن [5] الذي تقوم به الطبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] إلى الخدمة [2]:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doGenerateWithRxService() {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// start waiting</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// بداية الانتظار</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        beginWaiting();</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// we ask for the random numbers</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// يُطلب توفير الأرقام العشوائية</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> UiResponse();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setIdClient(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// scheduler</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// المجدول</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000"> = </span><span style="color:#0000c0">jComboBoxSchedulers</span><span style="color:#000000">.getSelectedIndex();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">switch</span><span style="color:#000000"> (</span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 0:</span></span></span>
@@ -1130,11 +1131,11 @@
 </code></pre></div>
 
 <ul>
-  <li>السطور 6–10: تنفيذ طلبات [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] التي طلبها المستخدم؛
+  <li>الأسطر 6-10: تنفيذ طلبات [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] التي طلبها المستخدم؛
   </li>
-  <li>السطور 7-8: إعداد كائن [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] المطلوب بواسطة طريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] للخدمة غير المتزامنة (السطر 13). يتضمن هذا بشكل أساسي تسجيل [<bdi dir="ltr" class="odt-ltr-term">idClient</bdi>] للطلب؛
+  <li>الأسطر 7-8: إعداد الكائن [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] الذي تحتاجه الطريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] للخدمة غير المتزامنة (السطر 13). ويتمثل ذلك أساسًا في تسجيل رقم الطلب [<bdi dir="ltr" class="odt-ltr-term">idClient</bdi>]؛
   </li>
-  <li>السطر 13:  يتم استدعاء طريقة [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] للخدمة غير المتزامنة. وهي تُرجع كائن [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>&gt;]. <b>لا يؤدي</b> هذا الاستدعاء <b>بعد إلى استدعاء </b>الخدمة المتزامنة. لنعد إلى كود [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] غير المتزامن:
+  <li>السطر 13: يتم استدعاء الأسلوب [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>] الخاص بالخدمة غير المتزامنة. وهو يُرجع كائن [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>&lt;<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>&gt;]. <b>لا يستدعي</b> هذا الاستدعاء الخدمة المتزامنة <b>بعد</b>. لنعد إلى كود الأسلوب غير المتزامن [<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi>]:
   </li>
 </ul>
 
@@ -1154,12 +1155,12 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>يتم تنفيذ الكود الموجود في الأسطر 4–11، الذي يستدعي الخدمة المتزامنة، فقط عند تسجيل أحد المشتركين. وطالما لا يوجد مشتركون، لا يتم تنفيذ هذا الكود.</p>
-<p>لنعد إلى الكود الخاص بالطريقة [<bdi dir="ltr" class="odt-ltr-term">doGenerateWithRxService</bdi>]:</p>
+<p>لا يتم تنفيذ الأسطر 4-11 من الكود التي ستستدعي الخدمة المتزامنة إلا عندما يقوم أحد المشتركين بالتسجيل. وطالما لا يوجد مشتركون، فإن هذا الكود لا يتم تنفيذه.</p>
+<p>لنعد إلى كود الطريقة [<bdi dir="ltr" class="odt-ltr-term">doGenerateWithRxService</bdi>]:</p>
 <ul>
-  <li>السطر 5: نقوم بإنشاء عنصر قابل للمراقبة فارغ (لا يتم مراقبة أي شيء)؛
+  <li>السطر 5: يتم إنشاء متغير قابل للمراقبة فارغ (لا يتم مراقبة أي شيء)؛
   </li>
-  <li>السطر 13: نقوم بإنشاء كائن قابل للمراقبة يكون تياره عبارة عن دمج التيارات غير المتزامنة [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] المرتبطة بطلبات [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>]. يتم تحقيق ذلك باستخدام طريقة [<bdi dir="ltr" class="odt-ltr-term">Observable.mergeWith</bdi>]، التي تسمح بدمج تيارين غير متزامنين. في مصطلحات <bdi dir="ltr" class="odt-ltr-term">Rx</bdi>، يُطلق على [<bdi dir="ltr" class="odt-ltr-term">mergeWith</bdi>] <b>اسم مشغل</b> الدفق. تتميز هذه المشغلات بأن نتيجة العملية هي، في معظم الحالات، [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] آخر. في النهاية، بعد السطر 17، تشير المتغير [<bdi dir="ltr" class="odt-ltr-term">observables</bdi>] إلى دفق واحد يتكون من الاستجابات غير المتزامنة [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] التي قامت بها الخدمة غير المتزامنة؛
+  <li>السطر 13: يتم إنشاء كائن قابل للمراقبة يكون تدفقه عبارة عن دمج التدفقات غير المتزامنة [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] المرتبطة بالطلبات [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>]. ويتم تحقيق ذلك باستخدام الطريقة [<bdi dir="ltr" class="odt-ltr-term">Observable.mergeWith</bdi>] التي تسمح بدمج تدفقين غير متزامنين. في مصطلحات <bdi dir="ltr" class="odt-ltr-term">Rx</bdi>، يُطلق على [<bdi dir="ltr" class="odt-ltr-term">mergeWith</bdi>] اسم <b>«مشغل </b>التدفق». وتتميز هذه المشغلات بأن نتيجة العملية تكون في أغلب الأحيان [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] مرة أخرى. وفي النهاية، بعد السطر 17، تشير المتغير [<bdi dir="ltr" class="odt-ltr-term">observables</bdi>] إلى تدفق واحد يتكون من الردود غير المتزامنة [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] الصادرة عن الخدمة غير المتزامنة؛
   </li>
   <li>السطر 13: كان من الممكن كتابة عملية الدمج على النحو التالي:
   </li>
@@ -1174,20 +1175,20 @@
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">io</span><span style="color:#000000">()));</span></span></span>
 </code></pre></div>
 
-<p>هنا، استخدمنا عامل [<bdi dir="ltr" class="odt-ltr-term">subscribeOn</bdi>] على المراقب [<span style="color: #0000c0"><bdi dir="ltr" class="odt-ltr-term">rxService</bdi></span><span style="color: #000000">.<bdi dir="ltr" class="odt-ltr-term">getAleas</bdi></span>]. وكما هو الحال غالبًا، تكون النتيجة مرة أخرى مراقبًا. يحدد عامل [<bdi dir="ltr" class="odt-ltr-term">subscribeOn</bdi>] أن القابل للملاحظة يجب أن يتم تنفيذه في مؤشر ترابط مقدم من [<bdi dir="ltr" class="odt-ltr-term">Scheduler</bdi>]. هناك العديد من [<bdi dir="ltr" class="odt-ltr-term">Schedulers</bdi>] الممكنة المناسبة لمواقف مختلفة. في واجهة المستخدم الرسومية، قدمنا عدة خيارات لمعرفة كيف تختلف:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000100000000976D8F4B0B.png" width="179" height="106" style="display:inline-block; margin:4px;width:4.74cm;height:2.796cm;" class="odt-zoomable" data-zoom-src="images/1000000000000100000000976D8F4B0B.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p>استخدمنا هنا المشغل [<bdi dir="ltr" class="odt-ltr-term">subscribeOn</bdi>] على المتغير القابل للمراقبة [<bdi dir="ltr" class="odt-ltr-term">rxService.getAleas</bdi>]. وكما هو الحال غالبًا، تكون النتيجة متغيرًا قابلًا للمراقبة مرة أخرى. يسمح المشغل [<bdi dir="ltr" class="odt-ltr-term">subscribeOn</bdi>] بتحديد أن القيمة القابلة للمراقبة يجب أن تُنفَّذ في مؤشر ترابط (<bdi dir="ltr" class="odt-ltr-term">thread</bdi>) مقدم من قبل [<bdi dir="ltr" class="odt-ltr-term">Scheduler</bdi>]. هناك العديد من [<bdi dir="ltr" class="odt-ltr-term">Scheduler</bdi>] الممكنة والمناسبة لمواقف مختلفة. في واجهة المستخدم الرسومية، قمنا بعرض العديد منها لمشاهدة تأثيرات كل منها:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/1000000000000100000000976D8F4B0B.png" width="179" height="106" style="display:inline-block; margin:4px;width:4.74cm;height:2.799cm;" class="odt-zoomable" data-zoom-src="images/1000000000000100000000976D8F4B0B.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>ينتج عن ذلك الكود التالي:</p>
+<p>وينتج عن ذلك الكود التالي:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doGenerateWithRxService() {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// start waiting</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// بدء الانتظار</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        beginWaiting();</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// we ask for the random numbers</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// يتم طلب الأرقام العشوائية</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> UiResponse();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setIdClient(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// scheduler</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// المجدول</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000"> = </span><span style="color:#0000c0">jComboBoxSchedulers</span><span style="color:#000000">.getSelectedIndex();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">switch</span><span style="color:#000000"> (</span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 0:</span></span></span>
@@ -1211,32 +1212,32 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>دعونا نراجع الكود في الأسطر 12–14. يقوم المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.io</bdi>()] بتعيين مؤشر ترابط جديد لكل عنصر قابل للمراقبة. إذا تابعنا الكود:</p>
+<p>لنعد إلى الكود في الأسطر 12-14. يقوم المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.io</bdi>()] بتخصيص مؤشر ترابط جديد لكل متغير قابل للمراقبة. إذا تابعنا الكود:</p>
 <ul>
-  <li>السطر 5: لدينا عنصر قابل للمراقبة فارغ؛
+  <li>السطر 5: لدينا متغير قابل للمراقبة فارغ؛
   </li>
-  <li>السطر 13، التكرار 1: <i>العناصر القابلة للمراقبة </i>هي القائمة [<bdi dir="ltr" class="odt-ltr-term">observable0/thread0</bdi>] (العنصر القابل للمراقبة <i><bdi dir="ltr" class="odt-ltr-term">observable0</bdi> </i>يعمل على الخيط <i><bdi dir="ltr" class="odt-ltr-term">thread0</bdi></i>)؛
+  <li>السطر 13، التكرار 1: <i><bdi dir="ltr" class="odt-ltr-term">observables</bdi> </i>هي القائمة [<bdi dir="ltr" class="odt-ltr-term">observable0/thread0</bdi>] (المتغير القابل للمراقبة <i><bdi dir="ltr" class="odt-ltr-term">observable0</bdi> </i>الذي يتم تنفيذه على الخيط <i><bdi dir="ltr" class="odt-ltr-term">thread0</bdi></i>)؛
   </li>
-  <li>السطر 13، التكرار 2: <i>العناصر القابلة للمراقبة </i>هي القائمة [<bdi dir="ltr" class="odt-ltr-term">observable0/thread0, observable1/thread1</bdi>]؛
+  <li>السطر 13، التكرار 2: <i><bdi dir="ltr" class="odt-ltr-term">observables</bdi> </i>هي القائمة [<bdi dir="ltr" class="odt-ltr-term">observable0/thread0, observable1/thread1</bdi>]؛
   </li>
   <li>إلخ...
   </li>
 </ul>
 
-<p>في النهاية، بعد السطر 28، لدينا عنصر قابل للمراقبة ناتج عن دمج [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] عناصر قابلة للمراقبة تعمل على [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] <strong>خيوط مختلفة</strong>. لا تعمل جميع برامج الجدولة بهذه الطريقة، كما سنرى أثناء الاختبار.</p>
-<p>دعونا نواصل فحص الكود الخاص باستدعاء الخدمة غير المتزامنة:</p>
+<p>في النهاية، بعد السطر 28، نحصل على متغير قابل للمراقبة ناتج عن دمج المتغيرات القابلة للمراقبة [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] التي تُنفَّذ على <strong>خيوط مختلفة</strong> [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>]. لا تعمل جميع برامج الجدولة بهذه الطريقة، كما سنرى خلال الاختبارات.</p>
+<p>لنواصل دراسة كود استدعاء الخدمة غير المتزامنة:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doGenerateWithRxService() {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// start waiting</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// بدء الانتظار</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        beginWaiting();</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// we ask for the random numbers</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// يتم طلب الأرقام العشوائية</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        ...</span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// observer</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// المراقب</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.observeOn(SwingScheduler.</span><span style="font-style:italic;color:#000000">getInstance</span><span style="color:#000000">());</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// these observables are executed</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// يتم تنفيذ هذه المتغيرات القابلة للمراقبة</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.subscribe(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000"> -&gt; {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            updateUi(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        } , </span><span style="color:#6a3e3e">th</span><span style="color:#000000"> -&gt; {</span></span></span>
@@ -1247,17 +1248,17 @@
 </code></pre></div>
 
 <ul>
-  <li>لقد رأينا أنه عند الوصول إلى السطر 10، يكون لدينا عنصر قابل للمراقبة واحد، وهو دمج لعناصر [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] قابلة للمراقبة قد تعمل أو لا تعمل على [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] خيوط مختلفة، اعتمادًا على المجدول الذي يختاره المستخدم؛
+  <li>لقد رأينا أنه عند الوصول إلى السطر 10، يكون لدينا عنصر قابل للمراقبة واحد، وهو دمج لـ [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] من العناصر القابلة للمراقبة التي يمكن أن تُنفَّذ على [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] خيوط مختلفة أو لا، وفقًا لجدولة العمليات التي يختارها المستخدم؛
   </li>
-  <li>السطر 10: يتيح لنا عامل [<bdi dir="ltr" class="odt-ltr-term">observeOn</bdi>] تحديد الخيط الذي نريد استرداد البيانات منه من الكائن القابل للمراقبة، وفي هذه الحالة كائنات [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] من النوع [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>]. وفي واجهة <bdi dir="ltr" class="odt-ltr-term">Swing</bdi>، لا خيار أمامنا. يجب إجراء أي تحديث للواجهة في مؤشر ترابط<i> حلقة </i>الأحداث. هنا، سيتم عرض بيانات العنصر القابل للمراقبة في مكون <bdi dir="ltr" class="odt-ltr-term">Swing JList.</bdi> يمثل مؤشر ترابط [<bdi dir="ltr" class="odt-ltr-term">SwingScheduler.getInstance</bdi>()] مؤشر ترابط<i> حلقة الأحداث</i>. لا تأتي فئة [<bdi dir="ltr" class="odt-ltr-term">SwingScheduler</bdi>] من مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> بل من مكتبة <bdi dir="ltr" class="odt-ltr-term">RxSwing</bdi>؛
+  <li>السطر 10: يتيح المشغل [<bdi dir="ltr" class="odt-ltr-term">observeOn</bdi>] تحديد الخيط الذي نريد استرداد البيانات منه من العنصر القابل للمراقبة، وهنا كائنات من النوع [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>]. في واجهة <bdi dir="ltr" class="odt-ltr-term">Swing</bdi>، لا يوجد خيار آخر. يجب أن يتم أي تحديث للواجهة في مؤشر الترابط الخاص <i>بحلقة الأحداث</i>. هنا، سيتم عرض بيانات العنصر القابل للمراقبة في مكون <bdi dir="ltr" class="odt-ltr-term">Swing</bdi> من النوع <bdi dir="ltr" class="odt-ltr-term">JList.</bdi> يمثل الخيط [<bdi dir="ltr" class="odt-ltr-term">SwingScheduler.getInstance</bdi>()] خيط <i>حلقة الأحداث</i>. لا تنتمي الفئة [<bdi dir="ltr" class="odt-ltr-term">SwingScheduler</bdi>] إلى المكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> بل إلى المكتبة المشتقة <bdi dir="ltr" class="odt-ltr-term">RxSwing</bdi>؛
   </li>
-  <li>عندما نصل إلى السطر 12، لا تزال الخدمة المتزامنة لم تُستدعَ لأن المراقب في السطر 10 لا يزال يفتقر إلى مشترك. توفر الأسطر 12–17 مشتركًا واحدًا، باستخدام عامل [<bdi dir="ltr" class="odt-ltr-term">subscribe</bdi>]. معلمات هذا العامل هي ثلاث دوال لامدا:
+  <li>عند الوصول إلى السطر 12، لم يتم استدعاء الخدمة المتزامنة بعد لأن العنصر القابل للمراقبة في السطر 10 لا يزال بدون مشترك. وتقوم الأسطر 12-17 بتزويده بمشترك، بفضل المشغل [<bdi dir="ltr" class="odt-ltr-term">subscribe</bdi>]. ومعلمات هذا المشغل هنا هي ثلاث دوال لامدا:
     <ul>
-      <li>الأولى [<i><bdi dir="ltr" class="odt-ltr-term">uiResponse</bdi> -&gt; {<bdi dir="ltr" class="odt-ltr-term">updateUi</bdi>(<bdi dir="ltr" class="odt-ltr-term">uiResponse</bdi>);}</i>] تأخذ كمعلمة أحد كائنات [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] التي أنتجتها المراقبة. تذكر أننا هنا سنحصل على [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] كائنات من هذا النوع. يجب أن تعالج الطريقة المرتبطة، وهي <i><bdi dir="ltr" class="odt-ltr-term">updateUi</bdi> </i>في هذه الحالة، هذه النتيجة؛
+      <li>الأولى [<bdi dir="ltr" class="odt-ltr-term">uiResponse</bdi> -&gt; {<bdi dir="ltr" class="odt-ltr-term">updateUi</bdi>(<bdi dir="ltr" class="odt-ltr-term">uiResponse</bdi>);}] تقبل كمعلمة أحد الكائنات [<bdi dir="ltr" class="odt-ltr-term">UiResponse</bdi>] التي تنتجها المراقبة. تجدر الإشارة إلى أننا سنحصل هنا على كائنات من هذا النوع. ويجب أن تستفيد الطريقة المرتبطة بها، وهي <i><bdi dir="ltr" class="odt-ltr-term">updateUi</bdi> </i>في هذه الحالة، من هذه النتيجة؛
       </li>
-      <li>الثانية [<i>th -&gt; {<bdi dir="ltr" class="odt-ltr-term">System.out.println</bdi>(th);<bdi dir="ltr" class="odt-ltr-term">doCancel</bdi>();}</i>] تأخذ نوع [<bdi dir="ltr" class="odt-ltr-term">Throwable</bdi>] كمعلمة، في هذه الحالة استثناء حدث أثناء تنفيذ المراقب. يجب أن تعالج الطريقة المرتبطة هذه المعلومات. هنا، نعرضها على وحدة التحكم (السطر 15) ونلغي التنفيذ، مما سيؤدي إلى تحديث عناصر معينة من واجهة المستخدم الرسومية؛
+      <li>تقبل الدالة الثانية [th -&gt; {<bdi dir="ltr" class="odt-ltr-term">System.out.println</bdi>(th);<bdi dir="ltr" class="odt-ltr-term">doCancel</bdi>();}] كمعلمة نوعًا من النوع [<bdi dir="ltr" class="odt-ltr-term">Throwable</bdi>]، وهو في هذه الحالة استثناء حدث أثناء تنفيذ المراقب. يجب أن تستفيد الطريقة المرتبطة بهذه المعلومة. هنا، يتم عرضها على وحدة التحكم (السطر 15) ويتم إلغاء التنفيذ، مما سيؤدي إلى تحديث بعض عناصر واجهة المستخدم الرسومية؛
       </li>
-      <li>يتم استدعاء الثالث [<i><bdi dir="ltr" class="odt-ltr-term">this::doCancel</bdi></i>] عندما يشير المراقب إلى أنه لم يعد لديه بيانات لإرسالها. هنا، المراقب هو اتحاد [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>] من المراقبين. سيشير المراقب الناتج إلى أنه قد انتهى عندما يشير جميع المراقبين المكونين له إلى أنهم قد أنهوا عملهم. لذلك، عند تنفيذ دالة لامدا الثالثة هذه، نكون قد تلقينا جميع البيانات. تقوم الطريقة المحلية [<bdi dir="ltr" class="odt-ltr-term">doCancel</bdi>] بتحديث واجهة المستخدم الرسومية لتعكس اكتمال التنفيذ؛
+      <li>يتم استدعاء الدالة الثالثة [<bdi dir="ltr" class="odt-ltr-term">this::doCancel</bdi>] عندما يشير المراقب إلى أنه لم يعد لديه بيانات لإرسالها. هنا، المراقب هو تجميع لمراقبين من نوع [<bdi dir="ltr" class="odt-ltr-term">nbRequests</bdi>]. ستشير المراقبة الناتجة إلى أنها انتهت عندما تكون جميع المراقبات المكونة لها قد أشارت بدورها إلى أنها أنهت عملها. لذا، عند تنفيذ دالة لامدا الثالثة هذه، يكون قد تم استلام جميع البيانات. تقوم الطريقة المحلية [<bdi dir="ltr" class="odt-ltr-term">doCancel</bdi>] بتحديث واجهة المستخدم الرسومية لتعكس انتهاء التنفيذ؛
       </li>
     </ul>
   </li>
@@ -1265,17 +1266,17 @@
 
 <p>يتم تعريف المتغير [<bdi dir="ltr" class="odt-ltr-term">subscriptions</bdi>] على النحو التالي:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
-<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// les souscriptions aux observables</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// الاشتراكات في القيم القابلة للمراقبة</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">protected</span><span style="color:#000000"> List&lt;Subscription&gt; </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ArrayList&lt;Subscription&gt;();</span></span></span>
 </code></pre></div>
 
-<p>يمثل النوع [<bdi dir="ltr" class="odt-ltr-term">Subscription</bdi>] اشتراكًا، أي الرابط بين المشترك [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] وما يراقبه [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>]. استخدمنا هنا قائمة بالاشتراكات، على الرغم من وجود اشتراك واحد فقط في هذا المثال. فيما يلي الدالة المحلية [<bdi dir="ltr" class="odt-ltr-term">doCancel</bdi>]، التي يتم تنفيذها عندما يشير المراقب إلى أنه لم يعد لديه بيانات لإرسالها:</p>
+<p>يمثل النوع [<bdi dir="ltr" class="odt-ltr-term">Subscription</bdi>] اشتراكًا، أي الارتباط بين المشترك [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] وما يراقبه [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>]. استخدمنا هنا قائمة بالاشتراكات على الرغم من وجود اشتراك واحد فقط في هذا المثال. الطريقة المحلية [<bdi dir="ltr" class="odt-ltr-term">doCancel</bdi>] التي يتم تنفيذها عندما يشير العنصر القابل للمراقبة إلى أنه لم يعد لديه بيانات لإرسالها هي كما يلي:</p>
 <div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doCancel() {</span></span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// fin attente</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// نهاية الانتظار</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        endWaiting();</span></span>
-<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// dans le cas de souscriptions</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// في حالة الاشتراكات</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if</span><span style="color:#000000"> (</span><span style="color:#0000c0">jCheckBoxRxSwing</span><span style="color:#000000">.isSelected() &amp;&amp; </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000"> != </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000">.forEach(Subscription::unsubscribe);</span></span></span>
 <span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
@@ -1283,29 +1284,29 @@
 </code></pre></div>
 
 <ul>
-  <li>السطر 7 يلغي اشتراك جميع المشتركين من المراقب؛
+  <li>السطر 7 يلغي اشتراك جميع المشتركين في العنصر القابل للمراقبة؛
   </li>
 </ul>
 
-<p>من هذا الشرح الموجز، يمكننا استخلاص النقاط الرئيسية التالية:</p>
+<p>من هذا الشرح الموجز، يمكن استخلاص النقاط الرئيسية التالية:</p>
 <ul>
-  <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] إلى دفق من القيم، التي يتم دفعها واحدة تلو الأخرى إلى المشتركين أو المراقبين؛
+  <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] إلى تدفق للقيم، وهي قيم يتم دفعها واحدة تلو الأخرى إلى المشتركين أو المراقبين؛
   </li>
   <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] إلى مشترك من النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>]؛
   </li>
-  <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Subscription</bdi>] إلى اشتراك، أي الرابط بين [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>]؛
+  <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Subscription</bdi>] إلى اشتراك، أي الرابط بين [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] و[<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>]؛
   </li>
-  <li>يدعم النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] العوامل [<i><bdi dir="ltr" class="odt-ltr-term">mergeWith</bdi>، <bdi dir="ltr" class="odt-ltr-term">empty</bdi>، <bdi dir="ltr" class="odt-ltr-term">subscribeOn</bdi>، <bdi dir="ltr" class="odt-ltr-term">observeOn</bdi>، ...</i>]، والتي ينتج معظمها قيمًا قابلة للمراقبة. تُستخدم هذه العوامل <b>لتكوين </b>القيمة القابلة للمراقبة <b>قبل تشغيلها</b>: 
+  <li>النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] يقبل مشغلات من النوع [<bdi dir="ltr" class="odt-ltr-term">mergeWith, empty, subscribeOn, observeOn</bdi>, ...] التي تنتج في الغالب قيمًا قابلة للمراقبة. تُستخدم هذه المشغلات <b>لتكوين </b>القيمة القابلة للمراقبة <b>قبل تنفيذها</b>: 
     <ul>
-      <li>ما الذي يجب ملاحظته؛
+      <li>ما نريد ملاحظته؛
       </li>
-      <li>الخيط الذي يعمل عليه القابل للمراقبة؛
+      <li>الخيط الذي يتم تنفيذ المتغير القابل للمراقبة عليه؛
       </li>
-      <li>الخيط الذي يتلقى عليه المشترك البيانات من القابل للمراقبة؛
+      <li>الخيط الذي يتلقى عليه المشترك بيانات القابل للمراقبة؛
       </li>
     </ul>
   </li>
-  <li>هناك نوعان من العناصر القابلة للمراقبة: [<b><bdi dir="ltr" class="odt-ltr-term">cold</bdi></b>] و [hot]. يتم تنفيذ العنصر القابل للمراقبة <b>البارد </b>بالكامل لكل مشترك جديد. إذا أنتج كل تنفيذ نفس البيانات، يتلقى كل مشترك جديد نفس البيانات التي تلقاها المشترك السابق. ينتج العنصر القابل للمراقبة <b>الساخن </b>البيانات بشكل مستمر بشكل عام. عندما يشترك مشترك، يتلقى البيانات الصادرة منذ وقت اشتراكه. ولا يتلقى البيانات التي ربما تم إصدارها مسبقًا. في مثالنا، المراقب <b>بارد</b>: يتم إعادة تنفيذه بالكامل لكل مشترك جديد. ما الذي يتم تنفيذه فعليًا في مثالنا؟ لمعرفة ذلك، نحتاج إلى العودة إلى تعريف المراقب المراقب:
+  <li>يتم التمييز بين نوعين من الملاحظات، وهما [<bdi dir="ltr" class="odt-ltr-term">froid / cold</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">chaud / hot</bdi>]. يتم تنفيذ الملاحظة <b>الباردة </b>بالكامل عند كل مشترك جديد. إذا كان كل تنفيذ ينتج نفس البيانات، فإن كل مشترك جديد يتلقى نفس البيانات التي تلقّاها المشترك السابق. أما المراقب <b>«الساخن» </b>فينتج البيانات بشكل مستمر عمومًا. وعندما يشترك مشترك ما، يتلقى البيانات التي تم إرسالها بدءًا من وقت اشتراكه. ولا يتلقى البيانات التي ربما تم إرسالها سابقًا. في مثالنا، المراقب <b>بارد</b>: يتم إعادة تنفيذه بالكامل عند كل مشترك جديد. ما الذي يتم تنفيذه فعليًّا في مثالنا؟ لمعرفة ذلك، علينا الرجوع إلى تعريف المراقب الذي نراقبه:
   </li>
 </ul>
 
@@ -1325,152 +1326,152 @@
 <span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
 </code></pre></div>
 
-<p>بالنسبة لكل مشترك جديد، يتم إعادة تنفيذ دالة لامدا، وهي معلمة لطريقة [<bdi dir="ltr" class="odt-ltr-term">Observable.create</bdi>] (السطر 3). لذلك، يتم تنفيذ الأسطر 4–11 لكل مشترك جديد [<bdi dir="ltr" class="odt-ltr-term">subscriber</bdi>]؛</p>
-<p><a id="refheading194761002124660"></a></p>
-<h2 id="28">2.8. <span style="color: #4f81bd">اختبار المكالمات غير المتزامنة</span></h2>
-<p>نبدأ بتوضيح تأثير المجدولات المختلفة المتاحة. للقيام بذلك، نستخدم المعلمات التالية:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E909429A6C.png" width="371" height="244" style="display:inline-block; margin:4px;width:9.811cm;height:6.466cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E909429A6C.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p>مع كل مشترك جديد، يتم إعادة تنفيذ دالة لامدا، وهي معلمة الطريقة [<bdi dir="ltr" class="odt-ltr-term">Observable.create</bdi>] (السطر 3). وبالتالي، يتم تنفيذ الأسطر من 4 إلى 11 لكل مشترك جديد في [<bdi dir="ltr" class="odt-ltr-term">subscriber</bdi>]؛</p>
+<p><span id="refheading194761002124660" name="refheading194761002124660" class="odt-bookmark-anchor"></span></p>
+<h2 id="28">2.8. <span style="color: #4f81bd">اختبارات المكالمات غير المتزامنة</span></h2>
+<p>نبدأ بعرض تأثير المجدولات المختلفة المقترحة. ونستخدم لهذا الغرض المعلمات التالية:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E909429A6C.png" width="371" height="245" style="display:inline-block; margin:4px;width:9.811cm;height:6.47cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E909429A6C.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>نضبط [1-2] على قيم صغيرة بحيث حتى إذا تم تنفيذ الطلبات على نفس الخيط، فلن نضطر إلى الانتظار لفترة طويلة.</p>
-<p><a id="refheading375671026374387"></a></p>
-<h3 id="281-schedulersio">2.8.1. <span style="color: #4f81bd">باستخدام المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.io</bdi>]</span></h3>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9324768EB.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9324768EB.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p>نضع قيمًا صغيرة في [1-2] حتى لا ننتظر طويلاً في حالة تنفيذ الطلبات على نفس الخيط.</p>
+<p><span id="refheading375671026374387" name="refheading375671026374387" class="odt-bookmark-anchor"></span></p>
+<h3 id="281-schedulersio">2.8.1. <span style="color: #4f81bd">مع برنامج الجدولة [<bdi dir="ltr" class="odt-ltr-term">Schedulers.io</bdi>]</span></h3>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9324768EB.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9324768EB.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
 <p>يمكن ملاحظة النقاط التالية:</p>
 <ul>
-  <li>يتم استلام الردود بترتيب لا يتطابق مع ترتيب الطلبات (انظر <i><bdi dir="ltr" class="odt-ltr-term">idClient</bdi></i>)؛
+  <li>نحصل على الردود بترتيب يختلف عن ترتيب الطلبات (انظر <i><bdi dir="ltr" class="odt-ltr-term">idClient</bdi></i>)؛
   </li>
-  <li>تم تشغيل كل طلب في مؤشر ترابط مختلف؛
+  <li>تم تنفيذ كل طلب في مؤشر ترابط مختلف؛
   </li>
-  <li>لم تعد واجهة المستخدم الرسومية متجمدة هذه المرة:
+  <li>لم تعد الواجهة الرسومية ثابتة هذه المرة:
     <ul>
-      <li>يمكنك التبديل بين علامات التبويب؛
+      <li>يمكن الانتقال من علامة تبويب إلى أخرى؛
       </li>
       <li>نرى البيانات وهي تصل؛
       </li>
-      <li>لا يوجد وقت لرؤية زر [إلغاء] لأن التنفيذ سريع للغاية. سنسلط الضوء على هذا في اختبار آخر؛
+      <li>لا يتسنى لنا رؤية الزر [<bdi dir="ltr" class="odt-ltr-term">Annuler</bdi>] لأن التنفيذ سريع جدًّا. سنسلط الضوء عليه في اختبار آخر؛
       </li>
     </ul>
   </li>
 </ul>
 
-<p><a id="refheading375691026374387"></a></p>
-<h3 id="282-schedulerscomputation">2.8.2. <span style="color: #4f81bd">باستخدام المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.computation</bdi>]</span></h3>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9F9835147.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9F9835147.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p><span id="refheading375691026374387" name="refheading375691026374387" class="odt-bookmark-anchor"></span></p>
+<h3 id="282-schedulerscomputation">2.8.2. <span style="color: #4f81bd">مع المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.computation</bdi>]</span></h3>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9F9835147.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9F9835147.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
 <p>يمكن ملاحظة النقاط التالية:</p>
 <ul>
-  <li>يتم استلام الردود بترتيب لا يتطابق مع ترتيب الطلبات (انظر <bdi dir="ltr" class="odt-ltr-term">idClient</bdi>)؛
+  <li>نحصل على الردود بترتيب يختلف عن ترتيب الطلبات (انظر <bdi dir="ltr" class="odt-ltr-term">idClient</bdi>)؛
   </li>
   <li>تم تنفيذ الطلبات في 8 خيوط؛
   </li>
-  <li>تم استخدام الخيط رقم 3 للطلبين 8 و 0؛
+  <li>تم استخدام الخيط رقم 3 للطلبين 8 و0؛
   </li>
-  <li>تم استخدام الخيط رقم 4 للطلبين 9 و 1؛
+  <li>تم استخدام الخيط رقم 4 للطلبين 9 و1؛
   </li>
-  <li>كان لكل طلب من الطلبات الأخرى موضوع منفصل؛
-  </li>
-</ul>
-
-<p>يستخدم المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.computation</bdi>] عددًا من الخيوط يساوي عدد النوى الموجودة في الجهاز المستخدم. يتم الحصول على هذه المعلومات عبر التعبير [<em><bdi dir="ltr" class="odt-ltr-term">Runtime.getRuntime</bdi>().<bdi dir="ltr" class="odt-ltr-term">availableProcessors</bdi>()</em>].</p>
-<p><a id="refheading375711026374387"></a></p>
-<h3 id="283-schedulersnewthread">2.8.3. <span style="color: #4f81bd"><strong>مع المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.newThread</bdi>]</strong></span></h3>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9B2CF1823.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9B2CF1823.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
-
-<p>السلوك مشابه لسلوك المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.io</bdi>].</p>
-<p><a id="refheading375731026374387"></a></p>
-<h3 id="284-schedulerstrampoline-schedulersimmediate">2.8.4. <span style="color: #4f81bd">مع المجدولين [<bdi dir="ltr" class="odt-ltr-term">Schedulers.trampoline</bdi>، <bdi dir="ltr" class="odt-ltr-term">Schedulers.immediate</bdi>]</span></h3>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9520BE310.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9520BE310.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
-
-<p>السلوك <strong>متزامن</strong>. يتم تنفيذ جميع الطلبات على مؤشر ترابط <em>حلقة الأحداث</em>. لا ينبغي تعميم هذه النتيجة؛ بل يعني ذلك ببساطة أنه في هذا المثال المحدد، عملت كلتا المجدولتين بشكل متزامن.</p>
-<p><a id="refheading104088374082361"></a></p>
-<h2 id="29">2.9. <span style="color: #4f81bd">الحالات الاستثنائية</span></h2>
-<p>في هذا المثال، سنعمل مع جدولات تدعم التشغيل غير المتزامن. أولاً، نزيد عدد الطلبات إلى 100 باستخدام جدولة [<bdi dir="ltr" class="odt-ltr-term">Schedulers.computation</bdi>]، التي تعمل هنا على 8 خيوط. نحصل على النتيجة التالية:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9751443A1.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9751443A1.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
-
-<ul>
-  <li>في [1]، زر [<bdi dir="ltr" class="odt-ltr-term">Cancel</bdi>] موجود وقابل للاستخدام (عملية غير متزامنة)؛
+  <li>كل طلب من الطلبات الأخرى استخدم خيطًا مختلفًا؛
   </li>
 </ul>
 
-<p>الآن، دعونا نترك التنفيذ يستمر حتى النهاية:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E90BB9CC1A.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E90BB9CC1A.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p>يستخدم المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.computation</bdi>] عددًا من الخيوط يساوي عدد النوى في الجهاز المستخدم. يتم الحصول على هذه المعلومة من خلال التعبير [<bdi dir="ltr" class="odt-ltr-term">Runtime.getRuntime</bdi>().<bdi dir="ltr" class="odt-ltr-term">availableProcessors</bdi>()].</p>
+<p><span id="refheading375711026374387" name="refheading375711026374387" class="odt-bookmark-anchor"></span></p>
+<h3 id="283-schedulersnewthread">2.8.3. <span style="color: #4f81bd">مع المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.newThread</bdi>]</span></h3>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9B2CF1823.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9B2CF1823.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>نرى في [2] أن تنفيذ الطلبات المائة استغرق حوالي 4 ثوانٍ (عبر 8 خيوط).</p>
-<p>الآن، دعونا نُشغّل هذه الطلبات المائة نفسها باستخدام مُجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.newThread</bdi>]، الذي يُنفّذ كل طلب على خيط منفصل:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9586AD45E.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9586AD45E.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p>يتم تشغيله بطريقة مشابهة لتشغيل المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.io</bdi>].</p>
+<p><span id="refheading375731026374387" name="refheading375731026374387" class="odt-bookmark-anchor"></span></p>
+<h3 id="284-schedulerstrampoline-schedulersimmediate">2.8.4. <span style="color: #4f81bd">مع المجدولات [<bdi dir="ltr" class="odt-ltr-term">Schedulers.trampoline, Schedulers.immediate</bdi>]</span></h3>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9520BE310.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9520BE310.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>في [1]، نرى أن تنفيذ الطلبات المائة (عبر 100 مؤشر ترابط) استغرق نصف ثانية. وهذا أسرع بكثير من استخدام المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.computation</bdi>].</p>
-<p>الآن، دعونا نرسل 800 طلب في نفس الظروف، مع الاستمرار في استخدام المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.newThread</bdi>]. نحصل على النتائج التالية:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9B2E24017.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.056cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9B2E24017.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+<p>نلاحظ أن العمل يتم <strong>بشكل متزامن</strong>. يتم تنفيذ جميع الاستعلامات على مؤشر ترابط <em>حلقة الأحداث</em>. لا ينبغي تعميم هذه النتيجة، بل يجب القول ببساطة إن المجدولين في هذا المثال المحدد بالذات عملا بشكل متزامن.</p>
+<p><span id="refheading104088374082361" name="refheading104088374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="29">2.9. <span style="color: #4f81bd">الحالات الحدية</span></h2>
+<p>سنعمل في هذا المثال مع المجدولات التي تسمح بالتشغيل غير المتزامن. أولاً، نزيد عدد الطلبات إلى 100 باستخدام المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.computation</bdi>] الذي يعمل هنا بـ 8 خيوط. ونحصل على النتيجة التالية:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9751443A1.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9751443A1.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
 
-<p>يتم تنفيذ الطلبات الـ 800 في حوالي ثانية واحدة.</p>
-<p>عندما نزيد هذا العدد (إلى ما يزيد عن 2500 طلب على جهازي — يتم تنفيذها في 1.5 ثانية — وهذا العدد يعتمد بالطبع بشكل كبير على بيئة التشغيل)، نحصل في النهاية على الاستثناء التالي:</p>
-<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000010800000076BC601725.png" width="185" height="83" style="display:inline-block; margin:4px;width:4.89cm;height:2.185cm;" class="odt-zoomable" data-zoom-src="images/100000000000010800000076BC601725.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
-
-<p>وبالتالي، لدينا تجاوز سعة المكدس. تظهر الاختبارات أن سلوك المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.newThread</bdi>] غير حتمي. قد تواجه الاستثناء السابق، ثم تجري اختبارات جديدة، ثم تعود إلى التكوين الذي تسبب في الاستثناء ولا تواجهه مرة أخرى.</p>
-<p><a id="refheading104090374082361"></a></p>
-<h2 id="210">2.10. <span style="color: #4f81bd"><strong><span style="color: #4f81bd">الخلاصة</span></strong></span></h2>
-<p>لقد عرضنا مثالاً على استخدام مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx.</bdi> دعونا نلخص ما تعلمناه:</p>
-<p>بدأنا بالبنية التالية:</p>
-<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
 <ul>
-  <li>في [4]، قامت طبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] بإجراء مكالمات متزامنة إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">service</bdi>]؛
-  </li>
-  <li>في [5]، قامت طبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] بإجراء مكالمات غير متزامنة إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">rxService</bdi>]، والتي قامت بدورها بإجراء مكالمة متزامنة [6] إلى طبقة [<bdi dir="ltr" class="odt-ltr-term">service</bdi>]؛
+  <li>في [1]، الزر [<bdi dir="ltr" class="odt-ltr-term">Annuler</bdi>] موجود وقابل للاستخدام (تشغيل غير متزامن)؛
   </li>
 </ul>
 
-<p>أول ما لاحظناه هو أن مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> سهّلت إنشاء واجهة [<bdi dir="ltr" class="odt-ltr-term">rxService</bdi>] غير المتزامنة من واجهة [<bdi dir="ltr" class="odt-ltr-term">service</bdi>] المتزامنة (انظر القسم<a href="#refheading36591510222748"><u><span style="color: #0563c1"> 2.4</span></u></a>). وهذا درس مهم لأنه يعني أنه يمكننا بسهولة تطوير تطبيق متزامن إلى تطبيق غير متزامن.</p>
-<p>في طبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>]، تمت كتابة طريقتين منفصلتين:</p>
+<p>الآن، دعونا نكمل التنفيذ حتى النهاية:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E90BB9CC1A.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E90BB9CC1A.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>نلاحظ في [2] أن تنفيذ الـ 100 استعلام استغرق حوالي 4 ثوانٍ (على 8 خيوط).</p>
+<p>والآن، دعونا نجري نفس الـ 100 استعلام باستخدام المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.newThread</bdi>] الذي ينفذ كل استعلام على خيط منفصل:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9586AD45E.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9586AD45E.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>في [1]، نلاحظ أن تنفيذ الـ 100 استعلام (على 100 خيط) استغرق نصف ثانية. وهذا أسرع بكثير من المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.computation</bdi>].</p>
+<p>الآن، لنقم بإجراء 800 طلب في نفس الظروف باستخدام المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.newThread</bdi>]. نحصل على النتائج التالية:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/10000000000002E6000001E9B2E24017.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9B2E24017.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>يتم تنفيذ الـ 800 طلب في حوالي ثانية واحدة.</p>
+<p>وعند زيادة هذا العدد (إلى ما يزيد عن 2500 استعلام على جهازي - يتم تنفيذها في 1.5 ثانية - وهذا العدد يعتمد بالطبع بشكل كبير على بيئة العمل وقت التنفيذ)، نحصل في النهاية على الاستثناء التالي:</p>
+<table dir="rtl" class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;"><img src="images/100000000000010800000076BC601725.png" width="185" height="83" style="display:inline-block; margin:4px;width:4.89cm;height:2.191cm;" class="odt-zoomable" data-zoom-src="images/100000000000010800000076BC601725.png" /></td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td><td dir="rtl" style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: right;">&nbsp;</td></tr></table>
+
+<p>إذن، لدينا تجاوز سعة المكدس. تُظهر الاختبارات أن عمل المجدول [<bdi dir="ltr" class="odt-ltr-term">Schedulers.newThread</bdi>] ليس حتميًا. فقد تظهر الاستثناء السابق، ثم نجري تجارب جديدة، ثم نعود إلى التكوين الذي تسبب في الاستثناء ولا يظهر مرة أخرى.</p>
+<p><span id="refheading104090374082361" name="refheading104090374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="210-conclusion">2.10. <span style="color: #4f81bd"><bdi dir="ltr" class="odt-ltr-term">Conclusion</bdi></span></h2>
+<p>لقد عرضنا مثالاً على استخدام مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx.</bdi> فلنلخص ما تعلمناه:</p>
+<p>لقد انطلقنا من البنية التالية:</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
 <ul>
-  <li>واحدة لإجراء مكالمات متزامنة إلى الخدمة (انظر القسم<a href="#refheading36591510222748"><u><span style="color: #0563c1"> 2.4</span></u></a>)؛
+  <li>في [4]، كانت الطبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] تُجري استدعاءات متزامنة إلى الطبقة [<bdi dir="ltr" class="odt-ltr-term">service</bdi>]؛
   </li>
-  <li>والأخرى لإجراء مكالمات غير متزامنة إليها (انظر القسم<a href="#refheading36611510222748"><u><span style="color: #0563c1"> 2.7</span></u></a>)؛
+  <li>في [5]، كانت الطبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>] تُجري استدعاءات غير متزامنة إلى الطبقة [<bdi dir="ltr" class="odt-ltr-term">rxService</bdi>] التي كانت بدورها تستدعي الطبقة [<bdi dir="ltr" class="odt-ltr-term">service</bdi>] بشكل متزامن من خلال الطبقة [6]؛
   </li>
 </ul>
 
-<p>وقد ثبت أن كتابة المكالمات غير المتزامنة أكثر تعقيدًا بكثير من كتابة المكالمات المتزامنة. ومع ذلك، فإن أولئك الذين عملوا في البرمجة المتزامنة التي تتضمن خيوطًا متعددة تحتاج إلى التزامن سيجدون أن حل <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> أسهل في الكتابة ويتجنب جميع المشاكل الصعبة المتعلقة بالتزامن والتواصل بين الخيوط. في هذه المقالة، قمنا بتسليط الضوء على النقاط الرئيسية التالية:</p>
+<p>أول ما لاحظناه هو أن مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> تتيح إنشاء الواجهة غير المتزامنة [<bdi dir="ltr" class="odt-ltr-term">rxService</bdi>] بسهولة انطلاقًا من الواجهة المتزامنة [<bdi dir="ltr" class="odt-ltr-term">service</bdi>] (انظر الفقرة<a href="#refheading36591510222748"><u><span style="color: #0563c1"> 2.4</span></u></a>). وهذا درس مهم لأنه يعني أنه يمكن بسهولة تحويل تطبيق متزامن إلى تطبيق غير متزامن.</p>
+<p>في الطبقة [<bdi dir="ltr" class="odt-ltr-term">swing</bdi>]، تمت كتابة طريقتين منفصلتين:</p>
 <ul>
-  <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] إلى دفق من الأحداث (القيم) التي قد تكون (ولكن ليس بالضرورة) <b>غير متزامنة </b>ويمكن ملاحظتها؛
+  <li>إحداهما لإجراء استدعاءات متزامنة للخدمة (انظر الفقرة<a href="#refheading36591510222748"><u><span style="color: #0563c1"> 2.4</span></u></a>)؛
   </li>
-  <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] إلى مشترك في نوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>]؛
+  <li>والأخرى لإجراء استدعاءات غير متزامنة لها (انظر الفقرة<a href="#refheading36611510222748"><u><span style="color: #0563c1"> 2.7</span></u></a>)؛
+  </li>
+</ul>
+
+<p>وقد تبين أن كتابة الاستدعاءات غير المتزامنة أكثر تعقيدًا بكثير من كتابة الاستدعاءات المتزامنة. ومع ذلك، فإن من سبق لهم العمل في البرمجة المتزامنة مع عدة خيوط (<bdi dir="ltr" class="odt-ltr-term">threads</bdi>) تحتاج إلى التزامن، سيجدون أن حل <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> أسهل في الكتابة ويتجنب جميع مشاكل التزامن والتواصل بين الخيوط، وهي مشاكل صعبة. وأثناء كتابة هذا النص، ميزنا النقاط المهمة التالية:</p>
+<ul>
+  <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] إلى تدفق للأحداث (القيم) التي قد تكون (ولكن ليس بالضرورة) <b>غير متزامنة </b>ويمكن ملاحظتها؛
+  </li>
+  <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] إلى مشترك في النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>]؛
   </li>
   <li>يشير النوع [<bdi dir="ltr" class="odt-ltr-term">Subscription</bdi>] إلى اشتراك، أي الرابط بين [<bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>]؛
   </li>
-  <li>يدعم النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] عوامل التشغيل [<i><bdi dir="ltr" class="odt-ltr-term">mergeWith</bdi>، <bdi dir="ltr" class="odt-ltr-term">empty</bdi>، <bdi dir="ltr" class="odt-ltr-term">subscribeOn</bdi>، <bdi dir="ltr" class="odt-ltr-term">observeOn</bdi>، ...</i>] التي تنتج في الغالب كائنات قابلة للمراقبة. تُستخدم عوامل التشغيل هذه <b>لتكوين </b>الكائن القابل للمراقبة <b>قبل تشغيله</b>: 
+  <li>النوع [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] يقبل مشغلات من النوع [<bdi dir="ltr" class="odt-ltr-term">mergeWith, empty, subscribeOn, observeOn</bdi>, ...] التي تنتج في الغالب قيمًا قابلة للمراقبة. تُستخدم هذه المشغلات <b>لتكوين </b>القيمة القابلة للمراقبة <b>قبل تنفيذها</b>: 
     <ul>
-      <li>ما الذي يجب ملاحظته؛
+      <li>ما نريد ملاحظته؛
       </li>
-      <li>الخيط الذي يعمل عليه العنصر القابل للمراقبة؛
+      <li>الخيط الذي يتم تنفيذ المتغير القابل للمراقبة عليه؛
       </li>
       <li>الخيط الذي يتلقى عليه المشترك البيانات من القابل للمراقبة؛
       </li>
     </ul>
   </li>
-  <li>هناك نوعان من القيم القابلة للمراقبة: [<bdi dir="ltr" class="odt-ltr-term">cold</bdi>] و [hot]. يتم تنفيذ القيمة القابلة للمراقبة من النوع [<b><bdi dir="ltr" class="odt-ltr-term">cold</bdi></b>] بالكامل لكل مشترك جديد. إذا أنتج كل تنفيذ نفس البيانات، يتلقى كل مشترك جديد نفس البيانات التي تلقاها المشترك السابق. تنتج القيمة القابلة للمراقبة من النوع [<b>hot</b>] البيانات بشكل مستمر بشكل عام. عندما يشترك مشترك ما، يتلقى البيانات التي تم إصدارها منذ وقت اشتراكه. ولا يتلقى أي بيانات قد تكون صدرت سابقًا. في مثالنا، المراقب <b>بارد</b>: يتم إعادة تنفيذه بالكامل لكل مشترك جديد.
+  <li>يتم التمييز بين نوعين من الملاحظات، وهما [<bdi dir="ltr" class="odt-ltr-term">froid / cold</bdi>] و [<bdi dir="ltr" class="odt-ltr-term">chaud / hot</bdi>]. يتم تنفيذ الملاحظة <b>الباردة </b>بالكامل عند كل مشترك جديد. إذا كان كل تنفيذ ينتج نفس البيانات، فإن كل مشترك جديد يتلقى نفس البيانات التي تلقّاها المشترك السابق. أما المراقب <b>«الساخن» </b>فينتج البيانات بشكل مستمر عمومًا. عندما يشترك مشترك ما، يتلقى البيانات التي تم إرسالها بدءًا من وقت اشتراكه. ولا يتلقى البيانات التي ربما تم إرسالها سابقًا. في مثالنا، المراقب <b>«بارد</b>»: يتم إعادة تنفيذه بالكامل مع كل مشترك جديد.
   </li>
 </ul>
 
-<p>الآن بعد أن رأينا مثالاً يوضح قيمة مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi>، سنستكشفها بمزيد من التفصيل.</p>
-<p>تحتوي مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> على العديد من الطرق التي تحتوي على معلمات عامة في توقيعاتها. سنستعرض هذه التوقيعات بإيجاز (القسم<a href="#refheading2073011760159442"><u><span style="color: #0563c1"> 3</span></u></a>). معلمات هذه الطرق هي في الغالب واجهات وظيفية (<bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8)، أي واجهات تحتوي على طريقة واحدة فقط. لذلك يجب أن تكون المعلمات الفعلية مثيلات لهذه الواجهات. قبل <bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8، كان من الشائع تنفيذ واجهة باستخدام فئة مجهولة. مع <bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8، إذا كانت الواجهة واجهة وظيفية، فمن الأكثر إيجازًا تنفيذها باستخدام دالة لامدا. لذلك سنقدم هذه الدوال (القسم<a href="#refheading2073031760159442"><u><span style="color: #0563c1"> 4</span></u></a>). بمجرد الانتهاء من ذلك، سنقدم فئة [<bdi dir="ltr" class="odt-ltr-term">Stream</bdi>] (القسم<a href="#refheading173491349222571"><u><span style="color: #0563c1"> 5</span></u></a>)، التي تسمح لك بمعالجة مجموعات <bdi dir="ltr" class="odt-ltr-term">Java</bdi> باستخدام دوال لامدا. هذه الفئة مثيرة للاهتمام لأن فئة [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] في <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> تستعير:</p>
+<p>والآن بعد أن اطلعنا على مثال يوضح فائدة مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi>، سنقدمها بمزيد من التفصيل.</p>
+<p>تحتوي مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> على العديد من الطرق التي تحتوي على معلمات عامة في توقيعها. سنقدم لمحة موجزة عن هذه التوقيعات (الفقرة<a href="twqyt-lfyt-wlslyb-lm.html#refheading2073011760159442"><u><span style="color: #0563c1"> 3</span></u></a>). غالبًا ما تكون معلمات هذه الطرق واجهات وظيفية (<bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8)، أي واجهات لا تحتوي إلا على طريقة واحدة. لذا يجب أن تكون المعلمات الفعلية مثيلات لهذه الواجهات. قبل <bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8، كان من المعتاد تنفيذ واجهة ما بواسطة فئة مجهولة. مع <bdi dir="ltr" class="odt-ltr-term">Java</bdi> 8، وإذا كانت الواجهة واجهة وظيفية، فمن الأكثر إيجازًا تنفيذها باستخدام دالة لامدا. لذا سنقدم هذه الدوال (الفقرة<a href="dwl-lmd-fy-java-8.html#refheading2073031760159442"><u><span style="color: #0563c1"> 4</span></u></a>). وبعد الانتهاء من ذلك، سنقدم الفئة [<bdi dir="ltr" class="odt-ltr-term">Stream</bdi>] (الفقرة<a href="nw-streamt-fy-java-8.html#refheading173491349222571"><u><span style="color: #0563c1"> 5</span></u></a>) التي تتيح معالجة مجموعات <bdi dir="ltr" class="odt-ltr-term">Java</bdi> باستخدام دوال لامدا. وتعد هذه الفئة مثيرة للاهتمام لأن الفئة [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] من <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> تستعير منها:</p>
 <ul>
-  <li>طرقًا معينة؛
+  <li>بعض الطرق؛
   </li>
-  <li>نفس طريقة ربط الطرق معًا لمعالجة نفس العنصر القابل للمراقبة؛
+  <li>نفس طريقة ربط الطرق ببعضها البعض لمعالجة نفس المراقب؛
   </li>
 </ul>
 
-<p>سنقدم بعد ذلك الواجهات الوظيفية الخاصة بمكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> (القسم<a href="#refheading2073051760159442"><u><span style="color: #0563c1"> 6</span></u></a>). سنواصل مع العناصر الرئيسية لمكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>، <bdi dir="ltr" class="odt-ltr-term">Subscriber</bdi>، <bdi dir="ltr" class="odt-ltr-term">Subscription</bdi>، <bdi dir="ltr" class="odt-ltr-term">operators</bdi>] (القسم<a href="#refheading2073071760159442"><u><span style="color: #0563c1"> 7</span></u></a>). تحتوي فئة [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] على العشرات من المشغلات التي يتم تحميلها بشكل زائد عدة مرات. يؤدي هذا في البداية إلى تعقيد كبير لأن هذه المشغلات وأحمالها الزائدة تختلف أحيانًا في تفصيل واحد فقط، ومن الصعب، بدون خبرة، معرفة المشغل الذي يجب استخدامه. سنقدم عددًا محدودًا فقط من المشغلات، وسنتجاهل أحمالها الزائدة في معظم الأحيان.</p>
-<p>سيتم تغطية القسم السابق بالكامل باستخدام مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> في تطبيقات وحدة التحكم البسيطة. بمجرد إتقان مكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi>، سنستخدمها في نوعين من التطبيقات الرسومية:</p>
+<p>سنقدم بعد ذلك الواجهات الوظيفية الخاصة بمكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> (الفقرة<a href="lwjht-lwyfy-lmktb-rxjava.html#refheading2073051760159442"><u><span style="color: #0563c1"> 6</span></u></a>). وسنواصل مع العناصر الرئيسية لمكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> [<bdi dir="ltr" class="odt-ltr-term">Observable, Subscriber, Subscription, opérateurs</bdi>] (الفقرة<a href="mktb-rxjava.html#refheading2073071760159442"><u><span style="color: #0563c1"> 7</span></u></a>). تحتوي الفئة [<bdi dir="ltr" class="odt-ltr-term">Observable</bdi>] على عشرات من العوامل التي يتم إعادة تحميلها عدة مرات. وهذا يخلق في البداية تعقيدًا كبيرًا لأن هذه العوامل وإعادة تحميلاتها لا تختلف أحيانًا إلا في تفصيل واحد، ومن الصعب، دون خبرة، معرفة العامل الذي يجب استخدامه. لن نعرض سوى عدد محدود من العوامل، وسنتجاهل في معظم الأحيان عمليات إعادة تعريفها.</p>
+<p>سيتم تنفيذ الجزء السابق بالكامل باستخدام المكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi> في تطبيقات بسيطة تعمل على وحدة التحكم. وبمجرد إتقان المكتبة <bdi dir="ltr" class="odt-ltr-term">RxJava</bdi>، سنستخدمها في نوعين من التطبيقات الرسومية:</p>
 <ul>
-  <li>في القسم 8، سنعيد النظر في مثال تطبيق <bdi dir="ltr" class="odt-ltr-term">Swing</bdi> لاستكشافه بمزيد من التفصيل. سنستخدم بعد ذلك مكتبة <bdi dir="ltr" class="odt-ltr-term">RxSwing</bdi>؛
+  <li>في الفقرة<a href="rxjava-fy-byy-swing.html#refheading2073091760159442"><u><span style="color: #0563c1"> 8،</span></u></a> سنعود إلى تطبيق <bdi dir="ltr" class="odt-ltr-term">Swing</bdi> النموذجي لتفصيله بشكل أكبر. وسنستخدم حينها المكتبة <bdi dir="ltr" class="odt-ltr-term">RxSwing</bdi>؛
   </li>
-  <li>في القسم<a href="#refheading2073111760159442"><u><span style="color: #0563c1"> 9،</span></u></a> سننشئ تطبيق <bdi dir="ltr" class="odt-ltr-term">Android</bdi> باستخدام مكتبة <bdi dir="ltr" class="odt-ltr-term">RxAndroid</bdi>؛
+  <li>في الفقرة<a href="rxjava-fy-byy-android.html#refheading2073111760159442"><u><span style="color: #0563c1"> 9،</span></u></a> سننشئ تطبيقًا لنظام <bdi dir="ltr" class="odt-ltr-term">Android</bdi> باستخدام المكتبة <bdi dir="ltr" class="odt-ltr-term">RxAndroid</bdi>؛
   </li>
 </ul>
 
-<p>بمجرد الانتهاء من كل هذا، سيكون لدى القارئ الأدوات اللازمة ليقف على قدميه. من المحتمل أن يستغرق الأمر بعض الوقت قبل أن يتمكن من استخدام مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> بشكل بديهي. لقد وجدت هذه المكتبة مثيرة للاهتمام بشكل خاص. ومع ذلك، وجدت أنها معقدة الفهم، وكان منحنى التعلم حادًا. آمل أن يقلل هذا المستند من منحنى التعلم هذا بالنسبة للقارئ. يبدو لي أن الأمر يستحق العناء.</p>
+<p>عندما ينتهي القارئ من كل هذا، سيكون لديه الأدوات اللازمة ليعتمد على نفسه. ومن المحتمل أن يستغرق الأمر بعض الوقت قبل أن يتمكن من استخدام مكتبة <bdi dir="ltr" class="odt-ltr-term">Rx</bdi> بطريقة بديهية. لقد وجدت هذه المكتبة مثيرة للاهتمام بشكل خاص. ومع ذلك، فقد وجدتُها معقدة في الفهم، واستغرق تعلمها وقتًا طويلاً. آمل أن يساعد هذا المستند في تقصير مدة التعلم بالنسبة للقارئ. يبدو لي أن الأمر يستحق العناء.</p>
 
 
 
